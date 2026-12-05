@@ -1,0 +1,1260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jess Weng</title>
+<meta name="description" content="Jess Weng's personal site">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jessweng.site/">
+<meta property="og:site_name" content="Jess Weng">
+<meta property="og:title" content="Jess Weng">
+<meta property="og:description" content="Jess Weng's personal site">
+<meta property="og:image" content="https://jessweng.site/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jess Weng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jessweng.site/og-image.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Bebas+Neue&display=swap">
+<style>
+/* Experiment 3: a movie. One scrolling page of framed "scenes" (film frames with sprocket holes), each with its own backdrop.
+   Credits at the end, and the internships as an optional post-credits scene. */
+:root{--paper:#F6F1E7;--ink:#2B2420;--ink-soft:#6E6156;--film:#1C1916;--cream:#FBF7EE;--red:#8E2B2B;--gold:#D9B45A;
+  --f-title:"EB Garamond",Georgia,serif;--f-mono:"Courier Prime","Courier New",monospace;--f-body:"EB Garamond",Georgia,serif}
+*{box-sizing:border-box}
+
+/* laptops: each scene settles neatly in the middle of the screen. phones just scroll freely */
+
+@media (min-width:760px) and (hover:hover){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--f-body);padding:0 16px}
+a{color:inherit}
+img{max-width:100%}
+
+/* ---- a scene: a film frame with sprocket strips top and bottom and a slate number in the corner ---- */
+.scene{position:relative;max-width:1100px;margin:0 auto 56px;padding:30px 0;background:var(--film);border-radius:6px;box-shadow:0 14px 30px rgb(30 20 10/.18);
+  opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.scene.away *,.scene.away *::before,.scene.away *::after{animation-play-state:paused!important}
+.hi:not(.say){visibility:hidden}
+.scene.in{opacity:1;transform:none}
+.scene::before,.scene::after{content:"";position:absolute;left:10px;right:10px;height:16px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='16'%3E%3Crect x='8' y='2' width='14' height='12' rx='3' fill='%23F6F1E7' fill-opacity='.85'/%3E%3C/svg%3E") repeat-x center/30px 16px}
+.scene::before{top:7px}.scene::after{bottom:7px}
+.screen{position:relative;min-height:min(78vh,640px);margin:0 10px;border-radius:3px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,5vw,64px)}
+.slate{position:absolute;right:14px;top:10px;z-index:2;font:700 11px var(--f-mono);letter-spacing:.18em;text-transform:uppercase;opacity:.65}
+.h{font:500 clamp(40px,7vw,76px)/1 var(--f-body);letter-spacing:0;margin:0 0 .3em;text-align:center}
+.cap{font:400 26px/1.3 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;text-align:center;margin:0 0 1.4rem;opacity:.8}
+@media (max-width:759px){.cap{font-size:18px;letter-spacing:.12em}}
+@media (max-width:759px){.cap-bts{white-space:nowrap;font-size:min(18px,3.6vw);letter-spacing:.04em}}
+
+/* 01 title card */
+/* 01 title card: the cutout (with its marker outline) on a dark stage, the name beside it */
+.s-title .screen{background:#2E4536 url(photos/title-bg.jpg) center/cover;color:#FBF6EC;min-height:min(84vh,720px);justify-content:center;align-items:flex-start;text-align:left;padding-left:clamp(32px,5.5vw,68px)}
+.s-title .slate{color:#FBF6EC}
+.s-title h1{position:relative;z-index:1;font:400 clamp(118px,19.5vw,228px)/.88 var(--f-title);letter-spacing:.04em;margin:0}
+.s-title h1 .w{display:block;width:fit-content}
+.s-title .cut img{position:absolute;inset:0;width:100%;height:100%}
+/* the sage outline "boils" gently: three hand-drawn takes swapped a few times a second */
+.s-title .cut .ol{opacity:0}
+.s-title .cut[data-f="0"] .o0,.s-title .cut[data-f="1"] .o1,.s-title .cut[data-f="2"] .o2,.s-title .cut:not([data-f]) .o0{opacity:1}
+/* a handwritten "hi!" that writes itself in above her head every so often (timing set by script) */
+.s-title .cut .hi{position:absolute;left:62%;top:-14%;width:24%;height:auto;overflow:visible;opacity:0;transition:opacity .35s}
+.hi path{stroke:#C1C4A4;stroke-width:4.6}
+.hi .ghost{stroke-width:2.2;opacity:.55}
+.hi .dot{stroke-width:7}
+.hi .spark{stroke-width:3;opacity:.85}
+.s-title .cut .hi.say{opacity:1;transition:none;animation:hi-pop .45s cubic-bezier(.3,1.6,.5,1)}
+.s-title .cut .hi.say.bye{opacity:0;transition:opacity .45s}
+@keyframes hi-pop{from{opacity:0;transform:translateY(10px) scale(.6) rotate(8deg)}}
+@keyframes boil{0%{opacity:1}33.3%,100%{opacity:0}}
+.s-title .cut{position:absolute;right:3%;bottom:-11%;height:min(74%,calc(50vw * 1156 / 1191));aspect-ratio:1191/1156;max-width:50%;filter:drop-shadow(0 10px 24px rgb(0 0 0/.35))}
+@media (max-width:759px){
+  .s-title .cut .hi{left:6%;top:4%;width:24%;rotate:-12deg}
+  .s-title .cut{filter:none}
+  .scene{opacity:1;transform:none;transition:none}
+  .s-title .screen{align-items:center;text-align:center;justify-content:flex-start;padding:134px 20px 0;min-height:0}
+  .s-title h1{font-size:clamp(88px,27vw,132px)}
+  .s-title .cut{position:relative;left:auto;right:auto;bottom:auto;transform:none;height:auto;width:90%;max-width:none;margin-top:64px;margin-bottom:-8%}
+  .screen{min-height:0}
+}
+.cat .tail{transform-box:view-box;transform-origin:44px 82px;animation:tail 3.6s ease-in-out infinite}
+@keyframes tail{50%{transform:rotate(-8deg)}}
+
+/* 02 origin story: silent-film intertitles on scratchy sepia */
+.s-origin .screen{background:linear-gradient(90deg,transparent 0 31%,rgb(255 255 255/.06) 31.2%,transparent 31.4%),linear-gradient(90deg,transparent 0 72%,rgb(0 0 0/.12) 72.1%,transparent 72.3%),radial-gradient(ellipse at center,#5A4632,#2E241B 85%);color:#F1E6D0}
+.cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;max-width:760px;margin:1rem auto 0;width:100%}
+.intertitle{padding:34px 20px;text-align:center;background:#0E0C0A;border:2px solid #CDBB98;outline:1px solid #CDBB98;outline-offset:-9px;border-radius:2px}
+.intertitle b{display:block;font:500 34px/1.1 var(--f-body);letter-spacing:0;color:#F3EAD6}
+.intertitle span{display:block;margin-top:.5rem;font:italic 400 19px var(--f-body);color:#CDBB98}
+
+/* 03 the lead role: a clapperboard */
+.s-role .screen{background:#B4C6D2 url(photos/bg-roseblue.jpg?v=2) center/cover;align-items:center;padding-bottom:150px}
+.clap{width:min(100%,880px);background:#1E1E1E;color:#F2F0EA;border-radius:6px;box-shadow:0 12px 24px rgb(0 0 0/.25)}
+.clap{position:relative;cursor:pointer;margin-top:42px}
+@media (min-width:760px){.s-role .screen{padding-top:44px;padding-bottom:200px}}
+.s-role .ripple{position:absolute;z-index:0;width:0;height:0;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;
+  border:2.5px solid rgb(255 255 255/.85);box-shadow:0 0 22px rgb(255 255 255/.45),inset 0 0 22px rgb(255 255 255/.3);opacity:0;animation:ripple 1.7s cubic-bezier(.2,.6,.35,1) forwards}
+@keyframes ripple{0%{width:0;height:0;opacity:.9}100%{width:1500px;height:1500px;opacity:0;border-width:1px}}
+/* the clapper arm is hinged on the left and rests shut; hover (or tap) opens it and snaps it shut once, like "cut!" */
+.clap .stick{position:absolute;left:0;right:0;top:-42px;height:40px;border-radius:5px 5px 0 0;background:repeating-linear-gradient(-55deg,#F2F0EA 0 26px,#1E1E1E 26px 52px);border:2px solid #1E1E1E;
+  transform-origin:6px 100%;transform:rotate(0);box-shadow:0 6px 10px rgb(0 0 0/.18)}
+.clap .stick::before{content:"";position:absolute;left:-2px;bottom:-9px;width:14px;height:14px;border-radius:50%;background:#B9B4AA;border:3px solid #1E1E1E}
+.clap .base{height:34px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(55deg,#F2F0EA 0 26px,#1E1E1E 26px 52px);border-bottom:3px solid #F2F0EA}
+.clap.snap .stick{animation:clap-snap .8s ease-in-out}
+.clap.snap{animation:clap-jolt .8s ease-out}
+@keyframes clap-snap{0%{transform:rotate(0)}45%{transform:rotate(-16deg);animation-timing-function:cubic-bezier(.6,0,1,.6)}62%{transform:rotate(1.5deg)}70%,100%{transform:rotate(0)}}
+@keyframes clap-jolt{0%,61%{transform:none}65%{transform:translateY(3px) rotate(.4deg)}72%{transform:translateY(-1px)}80%,100%{transform:none}}
+.clap .rows{display:grid;grid-template-columns:1fr 1fr;font:400 13px var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+.clap .rows div{padding:16px 22px;border-bottom:1px solid #555;border-right:1px solid #555}
+.clap .rows div:nth-child(2n){border-right:0}
+.clap .rows .full{grid-column:1/-1;border-right:0}
+.clap .rows .prod{position:relative;padding-left:82px}
+.lc-chalk{position:absolute;left:18px;top:50%;width:48px;height:48px;transform:translateY(-50%) rotate(-4deg);overflow:visible}
+.lc-boil{filter:url(#sk-c1);animation:skboil .9s infinite}
+@media (max-width:759px){.clap .rows .prod{padding-left:54px;display:flex;flex-direction:column;justify-content:center}.lc-chalk{left:12px;width:32px;height:32px}}
+@media (prefers-reduced-motion:reduce){.lc-boil{animation:none}}
+.clap .rows .full strong{line-height:1.3}
+.clap .rows small{display:block;font-size:12px;opacity:.55;margin-bottom:4px}
+.clap .rows strong{font:500 24px/1.3 var(--f-body);letter-spacing:0;text-transform:none}
+.clap p{margin:0;padding:18px 22px 20px;font:500 24px/1.4 var(--f-body);color:#F2F0EA}
+
+
+/* 07 the video game: moonlit manor, menu like a title screen */
+.s-game .screen{background:#4A1422 url(photos/bg-oxblood.jpg?v=2) center/cover;color:#F3E6E0}
+.game{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5.4fr);gap:clamp(40px,7.5vw,110px);align-items:center}
+.game .cap{text-align:left}
+.game .h{text-align:left;margin:0}
+.game .sub{margin:.3rem 0 1rem;font:400 15px var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:#F29A6B}
+.game .blurb{margin:1.1rem 0 1.6rem;font:400 24px/1.45 var(--f-body);color:#D3CBE4}
+.game-menu{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.game-menu a{position:relative;padding-left:1.4em;font:700 17px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:#C9B2F2;text-decoration:none}
+.game-menu a::before{content:"\25B6";position:absolute;left:0;top:.1em;font-size:.8em;color:#E0A898;opacity:0}
+.game-menu li:first-child a::before{opacity:1;animation:blink 1s steps(1) infinite}
+.game-menu a:hover::before,.game-menu a:focus-visible::before{opacity:1}
+.game-menu a:hover{color:#E6DBFB}
+@keyframes blink{50%{opacity:0}}
+.monitor{padding:10px;border-radius:8px;background:#0C0A14;border:2px solid #8A6BD1;box-shadow:0 0 0 4px #0C0A14,0 0 34px rgb(150 110 240/.35),0 16px 30px rgb(0 0 0/.5)}
+.monitor .thumb,.monitor iframe{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:3px;overflow:hidden;cursor:pointer;background:#222 center/cover}
+.monitor .thumb::after{content:"";position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:rgb(255 255 255/.88) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%231C1916'/%3E%3C/svg%3E") center/30px no-repeat}
+@media (max-width:759px){.game{grid-template-columns:1fr}.game .cap,.game .h{text-align:center}.game-copy{text-align:center}.game-menu{justify-content:center}}
+@media (prefers-reduced-motion:reduce){.game-menu li:first-child a::before{animation:none}}
+
+/* 05 screenings: ticket stubs under marquee bulbs */
+.s-talks .screen{background:#2C3A2C url(photos/bg-moss.jpg) center/cover;color:#F3EBD8}
+.tickets{display:grid;align-content:start;gap:14px;max-width:700px;margin:0 auto;width:100%;transform-origin:0 50%}
+.ticket[hidden]{display:none}
+/* more than four talks: a dog-eared corner flips to the next page of tickets */
+.flip{position:absolute;right:0;bottom:0;z-index:3;width:150px;height:110px;padding:0;border:0;background:none;cursor:pointer}
+.flip .ear{position:absolute;right:0;bottom:0;width:56px;height:56px;background:linear-gradient(135deg,#D9CDB4 0 50%,transparent 50%);box-shadow:-3px -3px 8px rgb(0 0 0/.35);clip-path:polygon(0 0,100% 0,0 100%);transform:rotate(180deg);transition:width .25s,height .25s}
+.flip:hover .ear,.flip:focus-visible .ear{width:72px;height:72px}
+.flip .lbl{position:absolute;right:66px;bottom:16px;white-space:nowrap;font:italic 500 22px var(--f-body);color:#F3EBD8;transition:transform .25s}
+.flip:hover .lbl{transform:translateX(-4px)}
+.tickets.turn{animation:pageturn .7s cubic-bezier(.45,0,.3,1)}
+@keyframes pageturn{0%{transform:perspective(1400px) rotateY(0)}48%{transform:perspective(1400px) rotateY(-88deg);opacity:.4}52%{transform:perspective(1400px) rotateY(-88deg);opacity:.4}100%{transform:perspective(1400px) rotateY(0)}}
+.ticket{position:relative;display:grid;grid-template-columns:96px 1fr;color:var(--ink);text-decoration:none;transition:transform .2s;perspective:900px}
+.ticket:hover{transform:translateX(4px)}
+.ticket .stub,.ticket .main{background:var(--cream);transition:transform .6s cubic-bezier(.5,0,.75,0),opacity .6s}
+.ticket .stub{display:grid;place-items:center;padding:12px 6px;border-radius:6px 0 0 6px;border-right:2px dashed #CDBFA8;font:700 10px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--red);
+  -webkit-mask:radial-gradient(circle at 100% 0,#0000 9px,#000 9.5px) top/100% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 9px,#000 9.5px) bottom/100% 51% no-repeat;
+          mask:radial-gradient(circle at 100% 0,#0000 9px,#000 9.5px) top/100% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 9px,#000 9.5px) bottom/100% 51% no-repeat;transform-origin:100% 0}
+.ticket .stub b{display:block;margin-top:2px;font:700 24px/1 var(--f-mono);letter-spacing:0;color:var(--ink)}
+.ticket .main{padding:14px 18px;border-radius:0 6px 6px 0;
+  -webkit-mask:radial-gradient(circle at 0 0,#0000 9px,#000 9.5px) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 9px,#000 9.5px) bottom/100% 51% no-repeat;
+          mask:radial-gradient(circle at 0 0,#0000 9px,#000 9.5px) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 9px,#000 9.5px) bottom/100% 51% no-repeat}
+.ticket .main small{font:400 11px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.ticket .main b{display:block;font:500 25px/1.2 var(--f-body);letter-spacing:0;margin-top:2px}
+/* tearing: a small tug, then the stub rips off along the perforation and drops away */
+.ticket.pair .stub b{font-size:17px;white-space:nowrap}
+.ticket .parts{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px}
+@media (min-width:760px){.ticket .parts{flex-wrap:nowrap;white-space:nowrap}}
+.ticket .parts a{font:700 14px/1.4 var(--f-mono);letter-spacing:.03em;text-transform:uppercase;color:var(--red);text-decoration:none;border-bottom:1px solid transparent}
+.ticket .parts a:hover,.ticket .parts a:focus-visible{border-bottom-color:currentColor;outline:0}
+.ticket.tug .stub{transform:rotate(-4deg);transition:transform .18s ease-out}
+.ticket.torn .stub{transform:translate(-26px,70px) rotate(-24deg);opacity:0}
+.ticket.torn .main{transform:translateX(8px)}
+
+/* 06 shorts: a filmstrip of videos */
+.s-shorts .screen{background:#3A2619 url(photos/bg-chocolate.jpg?v=3) center/cover;color:#EDE6DA}
+.belt{overflow:hidden;margin-inline:calc(-1*clamp(28px,5vw,64px));-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.strip{display:flex;gap:16px;width:max-content;padding:6px 0 14px;animation:belt 60s linear infinite}
+.belt:hover .strip,.belt.stopped .strip{animation-play-state:paused}
+@keyframes belt{to{transform:translateX(-50%)}}
+.swipe-note{display:none;margin:.4rem 0 0;text-align:center;font:400 11px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+/* touch screens: no auto-scroll, just a swipeable row that snaps to each video */
+@media (hover:none){
+  .belt{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-inline:clamp(28px,5vw,64px)}
+  .belt::-webkit-scrollbar{display:none}
+  .strip{animation:none;width:auto}
+  .clip{flex-basis:min(68vw,320px)}
+  .clip[aria-hidden="true"]{display:none}
+  .swipe-note{display:block}
+  .belt{-webkit-mask:none;mask:none}
+}
+.clip{flex:0 0 clamp(240px,30vw,320px)}
+.clip .thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:3px;overflow:hidden;cursor:pointer;background:#222 center/cover}
+.clip .thumb::after{content:"";position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgb(255 255 255/.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%231C1916'/%3E%3C/svg%3E") center/26px no-repeat}
+.clip iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:3px}
+.clip p{margin:.6rem 0 0;font:400 15px/1.35 var(--f-mono)}
+
+/* 07 scripts: blog posts as screenplay pages */
+.s-blogs .screen{background:#EDE2CF url(photos/bg-caramel.jpg?v=8) center/cover}
+.pages{display:flex;flex-wrap:wrap;justify-content:center;gap:26px}
+.script{width:min(100%,330px);padding:28px 26px 24px;background:#FFFEFA;color:#222;font:400 14px/1.55 var(--f-mono);text-decoration:none;box-shadow:0 8px 18px rgb(0 0 0/.15);transition:transform .2s}
+.script:nth-child(2){transform:rotate(1.2deg)}.script:hover{transform:translateY(-4px)}
+.script .slug{font-weight:700;text-transform:uppercase}
+.script .tt{display:block;margin:1rem 0;text-align:center;font-weight:700;text-transform:uppercase}
+.script{position:relative;min-height:300px;display:flex;flex-direction:column}
+.script .tt{flex:1;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1.5}
+.script .go{display:block;margin-top:1rem;text-align:right;text-transform:uppercase}
+.stamp{position:absolute;left:22px;bottom:22px;padding:6px 12px;border:3px solid #C0392B;border-radius:4px;color:#C0392B;font:700 15px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;transform:rotate(-14deg);opacity:.82;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.script:nth-child(2) .stamp{transform:rotate(7deg)}
+
+/* 08 behind the scenes: a contact sheet with grease-pencil marks */
+.s-bts .screen{background:#2E3A46 url(photos/bg-denim.jpg) center/cover;color:#EDE6DA}
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;max-width:900px;margin:0 auto;width:100%}
+.frame{position:relative;margin:0;background:#000;padding:8px 8px 26px}
+.frame img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.frame figcaption{position:absolute;left:8px;right:8px;bottom:5px;font:400 11px var(--f-mono);letter-spacing:.08em;color:#C9B98F;display:flex;justify-content:space-between}
+.frame.pick::after{content:"";position:absolute;inset:-6px;border:3px solid #D33A2C;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;transform:rotate(-3deg);pointer-events:none}
+.more{display:block;width:fit-content;margin:1.6rem auto 0;font:400 13px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#EDE6DA}
+
+/* 09 credits */
+.s-credits .screen{background:#000;color:#EEE;text-align:center;align-items:center}
+.credits{display:grid;gap:1.4rem;font:400 13px var(--f-mono);letter-spacing:.2em;text-transform:uppercase}
+.credits span{display:block;font:500 30px/1.15 var(--f-body);letter-spacing:0;text-transform:none;color:#fff}
+.credits a{color:#fff}
+.thanks{margin-top:2.6rem;font:italic 400 22px var(--f-body);letter-spacing:0;text-transform:none;color:#CCC}
+.stay{margin-top:3rem;font:400 11px var(--f-mono);letter-spacing:.24em;color:#888;text-decoration:none}
+
+/* post-credits: optional, quieter */
+.s-post{max-width:820px}
+.s-post .screen{min-height:0;background:#22201D;color:#E9E2D4}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.roles div{padding:16px;border:1px solid #4A443C;border-radius:3px}
+.roles small{font:400 10px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:#B9AE98}
+.roles b{display:block;margin:.3rem 0 .2rem;font:500 23px/1.2 var(--f-body);letter-spacing:0}
+.roles i{font-style:normal;color:#C9BFAD;font-size:16px}
+.roles .via{display:block;margin-top:.3rem;font:400 11px var(--f-mono);letter-spacing:.06em;font-style:normal;color:#9F9584}
+footer{padding:10px 0 60px;text-align:center;font:400 11px var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+
+
+/* blooper reel: one take at a time on a projector screen */
+.s-bloop .cap{margin-bottom:2.6rem}
+.s-bloop .screen{background:#2C3A2C url(photos/bg-moss.jpg) center/cover;color:#EDE6DA;align-items:center}
+.reel{position:relative;--rw:min(100%,400px,52vh);width:var(--rw);aspect-ratio:1;min-height:0;height:auto;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+@supports (height:1cqw){.s-bloop .screen{container-type:inline-size}.reel{--rw:min(100cqw - 2*clamp(28px,5vw,64px),400px,52vh);height:var(--rw)}}
+.reel>*{min-height:0;height:100%}
+.take{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0;border:0;background:none;cursor:pointer;opacity:0;transform:scale(.97);transition:opacity .5s,transform .5s;pointer-events:none}
+.take.on{opacity:1;transform:none;pointer-events:auto}
+.take img{max-width:100%;max-height:calc(100% - 10px);object-fit:contain;border:8px solid #F4EFE6;box-shadow:0 10px 30px rgb(0 0 0/.5)}
+.take .note{font:400 15px var(--f-mono);color:#E9DFCC}
+.take .note+img{max-height:calc(100% - 50px)}
+
+.bars{position:absolute;inset:0;z-index:3;padding:0;border:0;cursor:pointer;overflow:hidden;border-radius:2px;background:#000;box-shadow:0 10px 30px rgb(0 0 0/.5)}
+.bars .cb{position:absolute;inset:0;background:
+  linear-gradient(90deg,#C0C0C0 0 14.28%,#C0C000 0 28.57%,#00C0C0 0 42.85%,#00C000 0 57.14%,#C000C0 0 71.42%,#C00000 0 85.71%,#0000C0 0) top/100% 67% no-repeat,
+  linear-gradient(90deg,#0000C0 0 14.28%,#131313 0 28.57%,#C000C0 0 42.85%,#131313 0 57.14%,#00C0C0 0 71.42%,#131313 0 85.71%,#C0C0C0 0) 0 67%/100% 8% no-repeat,
+  linear-gradient(90deg,#00214C 0 17.85%,#fff 0 35.7%,#32006A 0 53.55%,#131313 0 71.4%,#090909 0 76.2%,#1D1D1D 0 81%,#131313 0) bottom/100% 25% no-repeat}
+.bars .snow{position:absolute;inset:-50%;opacity:.28;mix-blend-mode:screen;animation:snow .35s steps(4) infinite;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='1'/%3E%3CfeColorMatrix values='0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes snow{25%{transform:translate(-8%,5%)}50%{transform:translate(6%,-7%)}75%{transform:translate(-4%,-3%)}}
+.bars .play-lbl{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);padding:10px 18px;background:rgb(0 0 0/.75);color:#fff;font:700 14px var(--f-mono);letter-spacing:.2em;text-transform:uppercase}
+.bars.off{animation:tvoff .45s ease-in forwards;pointer-events:none}
+@keyframes tvoff{0%{opacity:1;transform:none;filter:brightness(1)}60%{transform:scaleY(.02);filter:brightness(3)}100%{opacity:0;transform:scale(0,.02)}}
+.reel-nav{visibility:hidden}
+.reel.playing~.reel-nav{visibility:visible}
+.reel-nav{display:flex;align-items:center;gap:18px;margin-top:22px;font:700 12px var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:#C9BFAD}
+.reel-nav button{width:36px;height:36px;border:1px solid #C9BFAD;border-radius:50%;background:none;color:#EDE6DA;cursor:pointer;font-size:12px}
+/* bear + lion: walk in, high-five in the middle, walk back out (14s loop) */
+@property --stride{syntax:"<angle>";inherits:true;initial-value:0deg}
+.critters{position:absolute;left:24px;right:24px;bottom:14px;height:93px;pointer-events:none;--bear-home:calc(34% - 54px);--lion-home:calc(66% - 72px);
+  --bear:#7A5438;--bear-light:#C9A27E;--bear-dark:#3A271B;--lion:#C9964F;--lion-light:#EBCD97;--mane:#8A5A2B}
+.critters::after{content:"";position:absolute;left:0;right:0;bottom:-2px;border-bottom:2px dashed rgb(74 54 40/.22)}
+.critters svg{display:block;width:100%;height:100%;overflow:visible}
+.critters .leg{transform-box:fill-box;transform-origin:50% 0;animation:c-stride .3s ease-in-out infinite alternate}
+.critters .leg.b{animation-delay:-.3s}
+@keyframes c-stride{from{transform:rotate(calc(var(--stride) * -1))}to{transform:rotate(var(--stride))}}
+.critters .bear{position:absolute;bottom:0;width:108px;height:77px;animation:bear-walk 26s ease-in-out infinite,c-legs 26s linear infinite}
+.critters .bear svg{transform:none}
+.critters .lion{position:absolute;bottom:0;width:126px;height:86px;animation:lion-walk 26s ease-in-out infinite,l-legs 26s linear infinite}
+.critters .lion svg{transform:scaleX(-1)}
+.critters .bear .five{transform-box:view-box;transform-origin:30.5px 24px;animation:bear-paw 26s ease-in-out infinite}
+.critters .lion .five{transform-box:view-box;transform-origin:36.5px 26px;animation:lion-paw 26s ease-in-out infinite}
+.critters .tail{transform-box:view-box;transform-origin:9px 20px;animation:c-tail 1.6s ease-in-out infinite alternate}
+@keyframes c-tail{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+/* each starts a third of the way in from its side, strolls to the middle, high-fives, strolls back */
+@keyframes bear-walk{0%,10%{left:var(--bear-home)}24%,40%{left:calc(50% - 123px)}54%,66%{left:var(--bear-home)}70.5%,74%{left:calc(var(--bear-home) - 24px)}79%,100%{left:var(--bear-home)}}
+@keyframes lion-walk{0%,12%{left:var(--lion-home)}25%,43%{left:calc(50% + 12px)}57%,84%{left:var(--lion-home)}88.5%,91%{left:calc(var(--lion-home) + 24px)}96%,100%{left:var(--lion-home)}}
+@keyframes c-legs{0%,9.8%{--stride:0deg}10%,23.8%{--stride:16deg}24%,40%{--stride:0deg}40.2%,53.8%{--stride:16deg}54%,66%{--stride:0deg}66.2%,70.3%{--stride:16deg}70.5%,74%{--stride:0deg}74.2%,78.8%{--stride:16deg}79%,100%{--stride:0deg}}
+@keyframes l-legs{0%,11.8%{--stride:0deg}12%,24.8%{--stride:16deg}25%,43%{--stride:0deg}43.2%,56.8%{--stride:16deg}57%,84%{--stride:0deg}84.2%,88.3%{--stride:16deg}88.5%,91%{--stride:0deg}91.2%,95.8%{--stride:16deg}96%,100%{--stride:0deg}}
+/* the bear waves (twice a loop); both lift a paw for the high-five */
+@keyframes bear-paw{0%,3%{transform:rotate(0)}4.5%{transform:rotate(-130deg)}5.5%{transform:rotate(-95deg)}6.5%{transform:rotate(-135deg)}7.5%{transform:rotate(-95deg)}8.5%{transform:rotate(-135deg)}9.5%{transform:rotate(-110deg)}10.5%,25%{transform:rotate(0)}28%{transform:rotate(-112deg)}30.5%{transform:rotate(-96deg)}32%,36%{transform:rotate(-104deg)}39%,77%{transform:rotate(0)}78.5%{transform:rotate(-130deg)}79.5%{transform:rotate(-95deg)}80.5%{transform:rotate(-135deg)}81.5%{transform:rotate(-95deg)}82.5%{transform:rotate(-135deg)}83.5%{transform:rotate(-110deg)}84.5%,100%{transform:rotate(0)}}
+@keyframes lion-paw{0%,25%{transform:rotate(0)}28%{transform:rotate(-112deg)}30.5%{transform:rotate(-96deg)}32%,36%{transform:rotate(-104deg)}39%,100%{transform:rotate(0)}}
+.critters .bear .rear{transform-box:view-box;transform-origin:13px 33px;animation:bear-rear 26s ease-in-out infinite}
+.critters .lion .rear{transform-box:view-box;transform-origin:14px 36px;animation:lion-rear 26s ease-in-out infinite}
+@keyframes bear-rear{0%,3%{transform:none}4.5%,9%{transform:rotate(-14deg)}10.5%,25%{transform:none}29%,36%{transform:translateX(19px) rotate(-26deg)}30.5%{transform:translateX(21px) rotate(-26deg)}39%,77%{transform:none}78.5%,83%{transform:rotate(-14deg)}84.5%,100%{transform:none}}
+@keyframes lion-rear{0%,25%{transform:none}29%,36%{transform:translateX(21px) rotate(-26deg)}30.5%{transform:translateX(23px) rotate(-26deg)}39%,100%{transform:none}}
+/* the lion roars once a loop, well away from the bear's waves */
+.critters .l-head{transform-box:view-box;transform-origin:38px 20px;animation:l-lift 26s ease-in-out infinite}
+.critters .jaw{transform-box:view-box;transform-origin:44px 18px;animation:l-jaw 26s ease-in-out infinite}
+/* when it roars its eyes go ^^, so it reads as friendly */
+.critters .lion .happy{opacity:0;animation:l-happy 26s ease-in-out infinite}
+.critters .lion .eye{animation:l-eye 26s ease-in-out infinite}
+/* the bear smiles with its eyes while it waves */
+.critters .bear .happy{opacity:0;animation:b-happy 26s ease-in-out infinite}
+.critters .bear .eye{animation:b-eye 26s ease-in-out infinite}
+@keyframes b-happy{0%,3.5%{opacity:0}4.5%,9.5%{opacity:1}10.5%,100%{opacity:0}}
+@keyframes b-eye{0%,3.5%{opacity:1}4.5%,9.5%{opacity:0}10.5%,100%{opacity:1}}
+@keyframes mb-happy{0%,7%{opacity:0}8%,17%{opacity:1}18.5%,100%{opacity:0}}
+@keyframes mb-eye{0%,7%{opacity:1}8%,17%{opacity:0}18.5%,100%{opacity:1}}
+.critters .eye{transform-box:fill-box;transform-origin:center}
+/* the clapper's snap makes them both jump */
+.critters.jump .bear>svg{animation:hop .55s cubic-bezier(.3,.7,.4,1)}
+.critters.jump .lion>svg{animation:hop .55s cubic-bezier(.3,.7,.4,1) .07s}
+@keyframes hop{0%,100%{translate:0 0}35%{translate:0 -16px}62%{translate:0 0}78%{translate:0 -4px}}
+@keyframes l-happy{0%,64.5%{opacity:0}65.5%,69.5%{opacity:1}70.5%,100%{opacity:0}}
+@keyframes l-eye{0%,64.5%{opacity:1}65.5%,69.5%{opacity:0}70.5%,100%{opacity:1}}
+@keyframes m-happy{0%,46.5%{opacity:0}47.5%,55.5%{opacity:1}56.5%,100%{opacity:0}}
+@keyframes m-eye{0%,46.5%{opacity:1}47.5%,55.5%{opacity:0}56.5%,100%{opacity:1}}
+@keyframes l-lift{0%,63%{transform:rotate(0)}65%,70%{transform:rotate(-12deg)}72%,100%{transform:rotate(0)}}
+@keyframes l-jaw{0%,63.5%{transform:rotate(0)}65.5%,69.5%{transform:rotate(32deg)}71.5%,100%{transform:rotate(0)}}
+.critters .roar{position:absolute;left:-74px;top:-6px;font:700 17px var(--f-mono);letter-spacing:.04em;color:#8A5A2B;opacity:0;animation:l-roar 26s ease-out infinite}
+@keyframes l-roar{0%,64%{opacity:0;transform:translateY(4px) scale(.7) rotate(-6deg)}65.5%,70%{opacity:1;transform:translateY(-4px) scale(1) rotate(-6deg)}72%,100%{opacity:0;transform:translateY(-8px) scale(.9) rotate(-6deg)}}
+/* each one carries a little flag; the lettering counter-flips so it always reads the right way round */
+.critters .ft{font:700 4.3px var(--f-mono);letter-spacing:.02em;text-anchor:middle}
+.critters .bear .ft{fill:#F3E9D8}
+.critters .lion .ft{fill:#1D3557}
+.critters .bear .mirror{opacity:0}
+.critters .lion .plain{opacity:0}
+.critters .cloth{transform-box:fill-box;transform-origin:0 50%;animation:c-wave 1.1s ease-in-out infinite alternate}
+@keyframes c-wave{from{transform:skewY(-4deg) scaleX(.97)}to{transform:skewY(3deg) scaleX(1)}}
+/* a little burst where the paws meet */
+.critters .slap{position:absolute;left:calc(50% - 2px);bottom:60px;width:4px;height:4px}
+.critters .slap i{position:absolute;left:0;top:0;width:3.5px;height:15px;border-radius:2px;background:#C98A2E;transform-origin:50% 100%;opacity:0;animation:c-slap 26s ease-out infinite}
+.critters .slap i:nth-child(1){--r:-70deg}.critters .slap i:nth-child(2){--r:-35deg}.critters .slap i:nth-child(3){--r:0deg}.critters .slap i:nth-child(4){--r:35deg}.critters .slap i:nth-child(5){--r:70deg}
+@keyframes c-slap{0%,29.8%{opacity:0;transform:rotate(var(--r)) translateY(-6px) scaleY(.4)}30.6%{opacity:1;transform:rotate(var(--r)) translateY(-12px) scaleY(1)}33%,100%{opacity:0;transform:rotate(var(--r)) translateY(-22px) scaleY(.6)}}
+@keyframes m-wave{0%,6%{transform:rotate(0)}8%{transform:rotate(-130deg)}10%{transform:rotate(-95deg)}12%{transform:rotate(-135deg)}14%{transform:rotate(-95deg)}16%{transform:rotate(-130deg)}19%,100%{transform:rotate(0)}}
+@keyframes m-sit{0%,6%{transform:none}8%,16%{transform:rotate(-12deg)}19%,100%{transform:none}}
+@keyframes m-b-head{0%,28%{transform:rotate(0)}32%,38%{transform:rotate(-9deg)}42%,70%{transform:rotate(0)}74%,80%{transform:rotate(7deg)}84%,100%{transform:rotate(0)}}
+@keyframes m-l-head{0%,44%{transform:rotate(0)}47%,56%{transform:rotate(-12deg)}59%,84%{transform:rotate(0)}87%,93%{transform:rotate(7deg)}96%,100%{transform:rotate(0)}}
+@keyframes m-jaw{0%,45%{transform:rotate(0)}47.5%,55.5%{transform:rotate(32deg)}58.5%,100%{transform:rotate(0)}}
+@keyframes m-roar{0%,45%{opacity:0;transform:translateY(4px) scale(.7) rotate(-6deg)}47.5%,56%{opacity:1;transform:translateY(-4px) scale(1) rotate(-6deg)}59%,100%{opacity:0;transform:translateY(-8px) scale(.9) rotate(-6deg)}}
+@media (max-width:600px){
+  .scene{margin-bottom:28px}
+  .s-role .screen{padding-bottom:180px}  /* room for the animals and their flags under the clapper */
+  .critters{left:10px;right:10px;--bear-home:6%;--lion-home:calc(96% - 126px)}
+  .critters .bear,.critters .lion{left:auto;animation:none}
+  .critters .bear{left:var(--bear-home)}.critters .lion{left:var(--lion-home)}
+  .critters .bear svg{animation:none}.critters .lion svg{animation:none;transform:scaleX(-1)}
+  .critters .leg,.critters .cloth,.critters .ft,.critters .slap i,.critters .lion .five,.critters .lion .rear{animation:none}
+  .critters .bear .plain,.critters .bear .mirror,.critters .lion .plain,.critters .lion .mirror{animation:none}
+  .critters .bear .mirror,.critters .lion .plain{opacity:0}
+  .critters .bear .five{animation:m-wave 18s ease-in-out infinite}
+  .critters .bear .happy{animation:mb-happy 18s ease-in-out infinite}.critters .bear .eye{animation:mb-eye 18s ease-in-out infinite}
+  .critters .bear .rear{animation:m-sit 18s ease-in-out infinite}
+  .critters .b-head{transform-box:view-box;transform-origin:34px 15px;animation:m-b-head 18s ease-in-out infinite}
+  .critters .l-head{animation:m-l-head 18s ease-in-out infinite}
+  .critters .jaw{animation:m-jaw 18s ease-in-out infinite}
+  .critters .roar{display:none}
+  .critters .lion .happy{animation:m-happy 18s ease-in-out infinite}.critters .lion .eye{animation:m-eye 18s ease-in-out infinite}
+  .critters .roar{animation:m-roar 18s ease-out infinite}
+  .screen{min-height:0;padding-block:56px}
+  body #room{--cam-w:58vw;--cam-b:12%;--cord-gap:calc(var(--cam-w)*.2 + 30px)}
+  #room .beam{width:88vw}
+  #room .inbeam{--mw:88vw}
+  #room .pool{width:90vw}
+  .clap .rows strong{font-size:19px}
+  .clap p{font-size:19px;padding:14px 16px}
+  .clap .rows div{padding:12px 16px}
+  .clap .rows small{font-size:10px}
+  .clap .rows .full strong{font-size:min(19px,4.9vw)}
+  .ticket{grid-template-columns:78px 1fr}
+}
+@media (prefers-reduced-motion:reduce){.clap.snap,.clap.snap .stick{animation:none}.critters *{animation:none!important}.critters .bear{left:var(--bear-home)}.critters .lion{left:var(--lion-home)}.critters .lion svg{transform:scaleX(-1)}.critters .bear .mirror,.critters .lion .plain{opacity:0}.s-title .cut .hi.say{animation:none}.s-title .cut .ol{animation:none}.s-title .cut .o0{opacity:1}.bars .snow{animation:none}.bars.off{animation:none;opacity:0}.strip{animation:none}.belt{overflow-x:auto}.scene{opacity:1;transform:none;transition:none}.cat .tail{animation:none}html{scroll-behavior:auto}}
+
+/* ---- opening: a dim room and one warm spotlight on the camcorder ---- */
+#room{position:fixed;inset:0;z-index:10;cursor:pointer;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 75%,#2B2420 0,#141110 55%,#070606 100%);transition:opacity .9s}
+.beam{position:absolute;left:50%;top:-5%;width:min(70vw,620px);height:92%;transform:translateX(-50%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);
+  background:linear-gradient(rgb(255 238 205/.30),rgb(255 238 205/.08) 80%,transparent);filter:blur(6px);animation:flicker 7s ease-in-out infinite}
+@keyframes flicker{0%,100%{opacity:1}48%{opacity:.93}50%{opacity:.85}52%{opacity:.95}}
+.pool{position:absolute;left:50%;bottom:6%;width:min(72vw,640px);height:12%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgb(255 236 200/.22),transparent 70%)}
+#room{--cam-w:min(78vw,460px,38vh);--cam-b:7%;--cord-gap:13vh}
+svg.cam{position:absolute;left:50%;bottom:var(--cam-b);width:var(--cam-w);height:auto;transform:translateX(-50%);overflow:visible;transition:transform 1.2s cubic-bezier(.5,0,.2,1)}
+.rec{fill:#7A2A26;animation:pulse 1.6s ease-in-out infinite}
+.ink{stroke:#F1E6D0;stroke-width:2.6}
+.ink .thin{stroke-width:1.5;opacity:.75}
+.ink .faint{opacity:.4}
+svg.cam .tag{fill:#F1E6D0;opacity:.45}
+@keyframes pulse{0%,100%{fill:#6E2422;filter:none}50%{fill:#FF4A3D;filter:drop-shadow(0 0 4px #FF3B30) drop-shadow(0 0 10px rgb(255 59 48/.6))}}
+#room.rolling .rec{fill:#FF3B30;animation:none;filter:drop-shadow(0 0 5px #FF3B30)}
+
+/* the light's pull cord: sways a little, yanks down when pulled, then the beam squeezes shut to the middle */
+.cord{position:absolute;top:auto;bottom:min(calc(var(--cam-b) + var(--cam-w)*.706 + var(--cord-gap)),calc(100% - 110px));left:50%;translate:-25% 0;width:120px;height:330px;transform-origin:25% 0;animation:sway 7s ease-in-out infinite;overflow:visible}
+.cord .pull-lbl{stroke:#F1E6D0;stroke-width:2.3;opacity:.9}
+@keyframes sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+#room.pulled .cord{animation:yank .9s ease-in-out forwards}
+#room.pulled .cord .pull-lbl{opacity:0;transition:opacity .2s}
+@keyframes yank{0%{transform:none}38%{transform:translateY(64px)}60%{transform:translateY(-14px)}78%{transform:translateY(6px)}90%{transform:translateY(-2px)}100%{transform:none}}
+#room .beam,#room .pool{transition:opacity .25s,transform .5s cubic-bezier(.6,0,.85,.35)}
+/* only what the spotlight touches can be seen; when the light closes, the dark closes in with it */
+.inbeam{position:absolute;inset:0;--mw:min(70vw,620px);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='.9'/%3E%3C/filter%3E%3Cg filter='url(%23b)' fill='%23fff'%3E%3Cpath d='M43 0H57L101 88H-1Z'/%3E%3Cellipse cx='50' cy='88.5' rx='52' ry='6.5'/%3E%3C/g%3E%3C/svg%3E") 50% -5vh/var(--mw) 105vh no-repeat,linear-gradient(rgb(0 0 0/.07),rgb(0 0 0/.07));
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='.9'/%3E%3C/filter%3E%3Cg filter='url(%23b)' fill='%23fff'%3E%3Cpath d='M43 0H57L101 88H-1Z'/%3E%3Cellipse cx='50' cy='88.5' rx='52' ry='6.5'/%3E%3C/g%3E%3C/svg%3E") 50% -5vh/var(--mw) 105vh no-repeat,linear-gradient(rgb(0 0 0/.07),rgb(0 0 0/.07));
+  transition:-webkit-mask-size .5s cubic-bezier(.6,0,.85,.35),mask-size .5s cubic-bezier(.6,0,.85,.35)}
+#room.closing .inbeam{-webkit-mask-size:0 105vh,auto;mask-size:0 105vh,auto}
+#room.closing .beam,#room.closing .pool{transform:translateX(-50%) scaleX(0)}
+#room.dark .beam,#room.dark .pool{opacity:0;animation:none}
+#room::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity .45s;pointer-events:none}
+#room.dark::after{opacity:.9}
+#room.dark svg.cam{filter:brightness(.12)}
+svg.cam{transition:transform 1.2s cubic-bezier(.5,0,.2,1),filter .6s}
+#room.gone{opacity:0;pointer-events:none}
+
+
+/* ---- after the light: pick a potion (professional opens the film; personal is its own page) ---- */
+#choose{position:fixed;inset:0;z-index:11;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,3vh,28px);padding:20px;
+  background:radial-gradient(ellipse 70% 55% at 50% 62%,#221c18,#0A0908 75%);color:#F1E6D0;transition:opacity .55s}
+#choose[hidden],#personal[hidden]{display:none}
+/* the dark backdrop is there at once (so nothing behind it flashes); only the bottles and words fade in */
+#choose>*{opacity:0;transition:opacity .8s}
+#choose.show>*{opacity:1}
+/* picking the pink potion: the title and the green bottle simply fade and stay faded (no inline-style flip-flop) */
+#choose.per-pick .choose-q,#choose.per-pick .potion.pro{opacity:0!important;visibility:hidden;transition:opacity .4s,visibility 0s .4s;pointer-events:none}
+#choose.leave{opacity:0}
+.choose-q{display:block;width:min(78vw,420px);height:auto;overflow:visible;stroke:#EDE3CC;stroke-width:2;opacity:.9}
+.potions{display:flex;gap:clamp(24px,8vw,120px);align-items:flex-end}
+.potion{padding:0;border:0;background:none;cursor:pointer;width:min(44vw,380px,58vh);transition:filter .35s}
+.potion svg{display:block;width:100%;height:auto;overflow:visible;transition:transform .35s cubic-bezier(.3,1.4,.5,1);transform-origin:50% 90%}
+.potion:focus-visible{outline:0}
+.potion:hover svg,.potion:focus-visible svg{transform:rotate(-6deg) translateY(-6px)}
+.potion.per:hover svg,.potion.per:focus-visible svg{transform:rotate(6deg) translateY(-6px)}
+.potion.pro:hover{filter:drop-shadow(0 0 22px rgb(143 176 138/.45))}
+.potion.per:hover{filter:drop-shadow(0 0 22px rgb(201 142 155/.45))}
+.potion .liquid,.potion .surface,.p-bottle .liquid,.p-bottle .surface{opacity:.82}
+.potion .surface{animation:slosh 3.2s ease-in-out infinite alternate}
+@keyframes slosh{to{transform:translateX(-10px)}}
+.potion .bub{opacity:0;animation:bub var(--t) ease-in var(--d) infinite}
+@keyframes bub{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-80px)}}
+.potion .tag .card,.p-bottle .tag .card{fill:#ECE0C4}
+.potion .tag .rule,.p-bottle .tag .rule{stroke:#2A1F1A;stroke-width:.6;opacity:.45}
+.potion .tag .word,.p-bottle .tag .word{fill:#241A15}
+.potion.picked svg{transform:rotate(-14deg) translateY(-14px) scale(1.06)!important}
+#personal.clear{background:transparent!important}
+#personal{position:fixed;inset:0;z-index:12;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 50% 62%,#221c18,#0A0908 75%);color:#F1E6D0}
+.p-bottle{position:absolute;transform-origin:50% 60%;transition:left .9s cubic-bezier(.5,0,.2,1),top .9s cubic-bezier(.5,0,.2,1),width .9s cubic-bezier(.5,0,.2,1),transform .75s cubic-bezier(.45,0,.3,1),opacity .6s}
+.p-bottle svg{display:block;width:100%;height:auto;overflow:visible}
+.p-bottle .cork{transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .5s}
+.p-bottle.uncork .cork{transform:translate(-26px,-46px) rotate(-38deg);opacity:0}
+.p-bottle.tilt{transform:rotate(118deg)}
+.p-bottle .fill{transition:transform 1.6s ease-in}
+.p-bottle.drain .fill{transform:translateY(140px)}
+.p-bottle.gone{opacity:0}
+.p-stream{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.p-stream path{fill:none;stroke:#C98E9B;stroke-width:7;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:1.02;opacity:.92}
+.p-stream.on path{transition:stroke-dashoffset .45s ease-in;stroke-dashoffset:0}
+.p-stream.off path{transition:stroke-dashoffset .5s ease-out,opacity .5s;stroke-dashoffset:-1;opacity:0}
+.p-cauldron{position:absolute;left:50%;bottom:4%;width:min(60vw,400px,46vh);translate:-50% 0;opacity:0;transition:opacity .8s}
+#personal.stage .p-cauldron{opacity:1}
+.cauldron{display:block;width:100%;height:auto;overflow:visible;position:relative;z-index:0}
+/* you stand inside the pot: the back of the brew is behind you, the front rim + body + near half of the brew in front */
+
+.cauldron .brew{transform-box:fill-box;transform-origin:50% 50%;transform:scale(.15);opacity:0;transition:transform 1.6s ease-out,opacity .6s,fill .6s}
+.p-cauldron.filled .brew{transform:none;opacity:1}
+/* phones: lighter rendering in the personal scene (still wobble, no big blurs/shadows) */
+@media (max-width:759px),(hover:none){#personal .ink{filter:url(#wob-still)}.ingr svg{filter:none}.p-cauldron.brewed .cauldron{filter:drop-shadow(0 0 12px rgb(221 169 180/.35))!important}.p-cauldron.brewed .brew{filter:drop-shadow(0 0 10px rgb(221 169 180/.5))}.ingr-in{animation-duration:4.5s}}
+.p-cauldron.splash .brew{animation:splash .5s ease-out}
+@keyframes splash{40%{transform:scale(1.06,1.5)}}
+.cauldron .pot-name{stroke:#EDE3CC;stroke-width:1.5;opacity:.8}
+.cauldron .fire{transform-box:fill-box;transform-origin:50% 100%;animation:flick .9s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scale(1.06,.9)}}
+.cbubs circle{opacity:0}
+.p-cauldron.filled .cbubs circle{animation:cbub 2.2s ease-in var(--d) infinite}
+@keyframes cbub{0%{opacity:0;transform:translateY(0)}20%{opacity:.9}100%{opacity:0;transform:translateY(-40px)}}
+.p-cauldron.brewed .cauldron{filter:drop-shadow(0 0 30px rgb(221 169 180/.55))}
+.p-cauldron.brewed .brew{fill:#E7B9C4}
+
+/* after you appear, the camera pans up: the cauldron scene drops away and the story draws itself in */
+.p-pan,.p-story{position:absolute;inset:0;transition:transform 1.7s cubic-bezier(.65,0,.35,1)}
+.p-story{transform:translateY(-100%);display:flex;align-items:center;justify-content:center;padding:70px 3vw 40px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#personal.panned .p-pan{transform:translateY(100%)}
+#personal.panned .p-story{transform:none}
+#personal .p-story2:not(:is(.panned2 *)),#personal .p-story3:not(:is(.panned3 *)){transform:translateY(-100%)!important;visibility:hidden}
+/* phones: the last step slides sideways, following the arrow: facts move off to the left, the final page comes in from the right */
+@media (max-width:759px){#personal .p-story3:not(:is(.panned3 *)){transform:translateX(100%)!important}#personal.panned2.panned3 .p-story2{transform:translateX(-100%)!important}}
+.story-row{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.2vw,18px);margin:auto}
+.st{margin:0;opacity:0;transition:opacity .7s}
+.st-arrow{transition:opacity .5s}
+.st.on{opacity:1}
+.st figcaption{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:10px;width:clamp(170px,18vw,280px);text-align:center;font:500 clamp(16px,1.45vw,22px)/1.35 var(--f-body);color:#E8DCC4}
+.st figcaption span{opacity:0;transition:opacity .8s}.st.say figcaption span{opacity:1}
+.st-map{display:flex;flex-direction:column;align-items:center}
+.st-map figcaption{margin-top:30px;gap:20px}
+.st-map{justify-content:flex-start;align-self:flex-start;margin-top:calc((min(40vh,24vw,340px) - min(30vh,19vw,260px))/2)}.st-map .map{display:block}
+.st-map figcaption{justify-content:flex-start;min-height:6.5em}
+.st-map .map{height:min(46vh,24vw,430px);width:auto;overflow:visible;fill:none;stroke:#F1E6D0;stroke-width:2.6;stroke-linejoin:round}
+.st-map .map path,.st-arrow path,.st .phframe path{stroke-dasharray:1 2;stroke-dashoffset:1.02}
+.st.on .map path{transition:stroke-dashoffset 1.3s ease-in-out;stroke-dashoffset:0}
+.st-map .place{width:150px;height:30px;overflow:visible;opacity:0;transition:opacity .6s .7s}
+.st.on .place{opacity:1}
+.st-map .place text{font:600 32px var(--f-body);fill:#F1E6D0;letter-spacing:.02em}
+.st-arrow{width:clamp(44px,5vw,72px);height:auto;overflow:visible;fill:none;stroke:#F1E6D0;stroke-width:2.6;align-self:center;margin-bottom:60px}
+.st-arrow.on path{transition:stroke-dashoffset .5s ease-out;stroke-dashoffset:0}
+.st-arrow.on path:nth-child(2){transition-delay:.45s}
+.st-photo{display:flex;flex-direction:column;align-items:center}
+.st-photo figcaption{margin-top:30px}
+.st-photo .ph{position:relative;height:min(44vh,21vw,400px)}
+.st-photo img{display:block;height:100%;width:auto;border-radius:2px;opacity:0;transform:scale(.96);transition:opacity .9s .3s,transform .9s .3s}
+.st.on .ph img{opacity:1;transform:none}
+.st-photo .phframe{position:absolute;inset:-7px;width:calc(100% + 14px);height:calc(100% + 14px);overflow:visible;fill:none;stroke:#F1E6D0;stroke-width:2.4}
+.st.on .phframe path{transition:stroke-dashoffset 1.2s ease-in-out;stroke-dashoffset:0}
+@media (max-width:759px){
+  .st-map{align-self:center;margin-top:0}
+  .p-story{display:block;padding:76px 20px 60px}
+  /* page one on phones: two screens. Taiwan → Thailand side by side, a down arrow, then Brown → Columbia side by side */
+  #personal .p-story:not(.p-story2):not(.p-story3) .story-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:calc(100svh - 150px) auto calc(100svh - 150px);align-items:center;justify-items:center;column-gap:4px;row-gap:0}
+  #personal .p-story:not(.p-story2):not(.p-story3) .story-row>:nth-child(4){grid-column:1/-1}
+  #personal .p-story:not(.p-story2):not(.p-story3) .story-row>:nth-child(2),#personal .p-story:not(.p-story2):not(.p-story3) .story-row>:nth-child(6){transform:none;width:34px;margin:0 0 70px}
+  #personal .p-story:not(.p-story2):not(.p-story3) .st-map .map{height:min(30svh,190px)}
+  #personal .p-story:not(.p-story2):not(.p-story3) .st-photo .ph{width:100%}
+  #personal .p-story:not(.p-story2):not(.p-story3) .st figcaption{width:100%;font-size:14px}
+  #personal .p-story:not(.p-story2):not(.p-story3) .st-map .place{width:110px}
+  .story-row{flex-direction:column;gap:8px}
+  .st-arrow:not(.st-down){transform:rotate(90deg);margin:6px 0;width:56px}
+  .st-map .map{height:min(30vh,240px)}
+  .st-photo .ph,.p-story2 .st-photo .ph,.p-story2 .st-wide .ph{height:auto;width:min(72vw,300px)}.st-photo img{width:100%;height:auto}
+  .p-story2 .st-yt .ph svg{height:auto}
+  .st-down{transform:none;width:30px}
+  .st figcaption{width:min(80vw,320px);font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){.p-pan,.p-story{transition:none!important}.st,.st *{transition-property:opacity!important}}   /* steps and photos still fade in; nothing slides or scales */
+
+/* "next" chalk arrow, bottom right: appears when a scene is done; click to pan on */
+.p-next{position:absolute;left:calc(50% + min(60vw,400px,46vh)/2 + 24px);bottom:calc(4% + min(60vw,400px,46vh)*.66);z-index:7;width:clamp(90px,10vw,140px);padding:8px;border:0;background:none;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s}
+.p-next svg{display:block;width:100%;height:auto;overflow:visible;stroke:#EDE3CC;stroke-width:2.6}
+.p-next path{stroke-dasharray:1 2;stroke-dashoffset:1.02}
+.p-next.on{opacity:1;pointer-events:auto}
+@media (max-width:759px){#personal .p-story2 .p-next{position:static;display:block;margin:34px 0 10px auto;align-self:flex-end}}
+#personal.panned .p-next{left:auto;right:calc(28px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+@media (max-width:759px){.p-next{left:auto;right:16px;bottom:calc(4% + min(78vw,360px)*.62);width:84px}}
+.p-next.on path{transition:stroke-dashoffset .6s ease-out;stroke-dashoffset:0}.p-next.on path:nth-child(2){transition-delay:.5s}
+.p-next.on svg{animation:nudge 1.6s ease-in-out 1.4s infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+.p-next:hover svg,.p-next:focus-visible svg{stroke:#fff}.p-next:focus-visible{outline:0}
+@media (prefers-reduced-motion:reduce){.p-next.on svg{animation:none}}
+/* second pan: fun facts */
+.story-wrap{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,4vh,44px);margin:auto}
+.story-title{width:min(86vw,540px);height:auto;overflow:visible;opacity:0;transition:opacity 1s}
+.story-title text{font:600 34px var(--f-body);fill:#F1E6D0;letter-spacing:.02em}
+#personal.panned2 .story-title{opacity:1;transition-delay:1.2s}
+.p-story2{transform:translateY(-100%)}
+#personal.panned2 .p-story:not(.p-story2):not(.p-story3){transform:translateY(100%)}
+.p-story3{transform:translateY(-100%)}
+#personal.panned2.panned3 .p-story2{transform:translateY(100%)}
+#personal.panned3 .p-story3{transform:none}
+@media (max-width:759px){#personal .p-story3{display:flex}}
+.thanks{display:flex;flex-direction:column;align-items:center;gap:clamp(26px,5vh,48px);margin:auto}
+.thanks-t{width:min(88vw,640px);height:auto;overflow:visible;opacity:0;transition:opacity 1.2s 1.4s}
+.thanks-t text{font:600 40px var(--f-body);fill:#F1E6D0}
+#personal.panned3 .thanks-t{opacity:1}
+.socs{display:flex;gap:clamp(28px,5vw,56px)}
+.soc{display:block;width:clamp(56px,7vw,80px);color:#F1E6D0;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.soc svg{display:block;width:100%;height:auto;overflow:visible;stroke:currentColor;stroke-width:3}
+.soc path{stroke-dasharray:1 2;stroke-dashoffset:1.02}
+#personal.panned3 .soc path{transition:stroke-dashoffset 1s ease-out 2.4s;stroke-dashoffset:0}
+#personal.panned3 .soc:nth-child(2) path{transition-delay:2.8s}
+.soc:hover,.soc:focus-visible{transform:translateY(-4px) rotate(-3deg);color:#fff;outline:0}
+#personal.panned2 .p-story2{transform:none}
+.st-yt{display:flex;flex-direction:column;align-items:center}
+.st-yt .ph svg{display:block;height:min(40vh,24vw,340px);width:auto;overflow:visible;stroke:#F1E6D0;stroke-width:1.6}
+.st-yt path{stroke-dasharray:1 2;stroke-dashoffset:1.02}
+.st-yt.on path{transition:stroke-dashoffset 1.1s ease-in-out;stroke-dashoffset:0}
+.st-yt text{fill:#E8DCC4;stroke:none;opacity:0;transition:opacity .7s 1s}
+.st-yt.on text{opacity:1}
+.st-yt .yt-h{font:600 11px var(--f-body);letter-spacing:.03em}
+.p-story2 .story-row{gap:clamp(8px,1.4vw,22px)}
+@media (min-width:760px){.p-story2 .story-row{align-items:flex-start}}
+@media (min-width:760px){.p-story2 .st-photo .ph{height:min(54vh,24vw,480px)}.p-story2 .st-yt .ph svg{height:min(38vh,15.5vw,350px)}.p-story2 .st-wide .ph{height:min(44vh,17.5vw,400px);width:auto}.p-story2 figcaption{width:clamp(150px,15vw,240px)!important;white-space:normal!important;font-size:clamp(16px,1.35vw,21px)}.p-story2 .st-yt figcaption,.p-story2 .st-wide figcaption{width:clamp(220px,21vw,340px)!important}.p-story2 .st-wide figcaption{width:auto!important;white-space:nowrap!important}.p-story2 .story-row{gap:clamp(28px,4vw,64px)}
+.story-title{width:min(80vw,620px)}}
+@media (max-width:759px){#personal .p-story2 .story-row{gap:64px}#personal .p-story2 .st figcaption{margin-top:26px}#personal .p-story2 .story-wrap{gap:36px}}
+.st-comma{width:clamp(16px,1.8vw,26px)!important;align-self:center;margin-top:clamp(40px,5vw,80px)!important}
+.st-comma .cfill{fill:#F1E6D0;stroke:none;opacity:0;transition:opacity .5s}.st-comma.on .cfill{opacity:1}
+@media (max-width:759px){.st-comma{transform:none!important;width:22px!important}}
+.st-col{display:flex;flex-direction:column;align-items:center}
+/* race-club photo: one fixed photo; only the chalk outline layer on top boils (one frame visible at a time, swapped by script) */
+.st-wide .ph{display:block;aspect-ratio:5/4}.st-wide .ph>img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover}
+.st-wide .ph>.fs{display:none;border-radius:0}
+.st-wide[data-f="0"] .ph>.fs0,.st-wide[data-f="1"] .ph>.fs1,.st-wide[data-f="2"] .ph>.fs2,.st-wide:not([data-f]) .ph>.fs0{display:block}
+.st-down{width:26px;margin:10px 0 22px;align-self:center}
+.p-story2 .st-wide figcaption{width:auto;white-space:nowrap}
+.p-story2 .st-photo figcaption{margin-top:20px}
+.st-yt .vt{font:500 10px var(--f-body)}
+.st-yt .vv{font:400 7.5px var(--f-mono);opacity:.75}
+.st-yt.on .vv{opacity:.7}
+.st-yt figcaption{margin-top:30px;width:auto}
+@media (max-width:759px){.st-yt .ph svg{height:auto;width:min(80vw,330px)}}
+/* a fact rises from the cauldron with a wisp of chalk smoke after each ingredient */
+.fact{position:absolute;left:50%;bottom:104%;width:min(92vw,820px);translate:-50% 0;z-index:3;text-align:center;pointer-events:none;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .9s cubic-bezier(.3,1.1,.4,1)}
+.fact.on{opacity:1;transform:none}
+.fact .wisp{display:block;width:72px;margin:0 auto 10px;overflow:visible;stroke:#EDE3CC;stroke-width:2.2;opacity:.75}
+.fact .wisp path{stroke-dasharray:1 2;stroke-dashoffset:1.02}
+.fact.on .wisp path{transition:stroke-dashoffset 1.1s ease-out;stroke-dashoffset:0}
+.fact.on .wisp path:nth-child(2){transition-delay:.15s}.fact.on .wisp path:nth-child(3){transition-delay:.3s}
+.fact p{margin:0;font:500 clamp(18px,2vw,23px)/1.35 var(--f-body);color:#F1E6D0;text-shadow:0 2px 14px rgb(0 0 0/.7)}
+.smoke{position:absolute;left:50%;top:22%;width:0;height:0;z-index:2;pointer-events:none}
+.smoke i{position:absolute;left:-40px;top:-40px;width:80px;height:80px;border-radius:50%;border:2px solid rgb(241 230 208/.5);opacity:0}
+.p-cauldron.brewed .smoke i{animation:puff 1.6s ease-out forwards}
+.smoke i:nth-child(2){animation-delay:.12s!important;margin-left:-50px}.smoke i:nth-child(3){animation-delay:.24s!important;margin-left:50px}
+.smoke i:nth-child(4){animation-delay:.36s!important;margin-left:-20px}.smoke i:nth-child(5){animation-delay:.48s!important;margin-left:24px}
+@keyframes puff{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:translateY(-160px) scale(2.2)}}
+/* she only exists above the brew surface (rim centre line is 64/240 down the pot), so nothing shows in front of or below the cauldron while rising */
+.p-me-clip{position:absolute;inset:0;z-index:1;pointer-events:none;clip-path:inset(-400% -150% 73.3% -150%)}
+.p-me{position:absolute;left:54%;bottom:38%;width:42%;max-width:none;z-index:1;translate:-50% 0;opacity:0;transform:translateY(45%) scale(.75);transform-origin:50% 100%;transition:opacity .9s,transform 1.3s cubic-bezier(.3,1.25,.4,1);}
+.p-head{display:block;width:100%;height:auto;position:relative;z-index:1}
+.p-head{position:relative;z-index:1}
+.p-body{display:block;width:150%;height:auto;margin-top:-27.5%;margin-left:5.4%;flex:none;position:relative;z-index:0;overflow:visible;stroke:#F1E6D0;stroke-width:4.4}
+/* the raised arm waves a few times, rests, then waves again */
+.p-body .arm-l{transform-box:view-box;transform-origin:100px 2px;animation:wave-hi 4.6s ease-in-out infinite}
+@keyframes wave-hi{0%,6%{transform:rotate(0)}12%{transform:rotate(-16deg)}18%{transform:rotate(10deg)}24%{transform:rotate(-16deg)}30%{transform:rotate(10deg)}36%{transform:rotate(-16deg)}44%,100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){.p-body .arm-l{animation:none}}
+.p-cauldron.brewed .p-me{opacity:1;transform:none;transition-delay:.6s}
+.p-sub-tap{display:none}
+@media (hover:none),(max-width:759px){.p-sub-tap{display:block}.p-sub-drag{display:none!important}}
+.p-sub{position:absolute;left:50%;top:7%;translate:-50% 0;width:min(86vw,560px);height:auto;overflow:visible;stroke:#EDE3CC;stroke-width:2;opacity:0;transition:opacity .8s}
+#personal.play .p-sub{opacity:.9}
+#personal.done .p-sub{opacity:0}
+.ingr{position:absolute;left:var(--x);top:var(--y);width:clamp(70px,13vw,140px);translate:-50% 0;cursor:grab;touch-action:none;opacity:0;transform:scale(.6);transition:opacity .6s,transform .6s cubic-bezier(.3,1.4,.5,1)}
+#personal.play .ingr{opacity:1;transform:none}
+.ingr:nth-child(2){transition-delay:.15s}.ingr:nth-child(3){transition-delay:.3s}.ingr:nth-child(4){transition-delay:.45s}.ingr:nth-child(5){transition-delay:.6s}
+.ingr:nth-child(5) .ingr-in{animation-delay:-1.7s}
+.ingr-in{animation:bob 3.4s ease-in-out infinite alternate}
+.ingr:nth-child(2) .ingr-in{animation-delay:-1.1s}.ingr:nth-child(3) .ingr-in{animation-delay:-2.2s}.ingr:nth-child(4) .ingr-in{animation-delay:-.6s}
+@keyframes bob{0%{transform:translateY(-6px) rotate(-4deg)}100%{transform:translateY(8px) rotate(4deg)}}
+.ingr .beli-txt{font:700 16px var(--f-body);fill:#2E7D5B;letter-spacing:-.01em}
+.ingr .dye-txt{font:700 8.5px "Courier Prime",monospace;letter-spacing:.04em;fill:#3A2E25}
+.ingr svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 10px rgb(0 0 0/.4))}
+.ingr.drag{cursor:grabbing;transition:none;z-index:5}.ingr.drag .ingr-in{animation-play-state:paused}
+.ingr.back{transition:translate .5s cubic-bezier(.3,1.4,.5,1)}
+.ingr.sunk{transition:translate .35s ease-in,opacity .45s .1s,transform .45s ease-in;transform:scale(.25);opacity:0!important;pointer-events:none}
+.back-potions{position:absolute;left:18px;top:calc(16px + env(safe-area-inset-top,0px));z-index:6}
+@media (max-width:759px){.ingr{width:clamp(64px,22vw,110px)}.ingr:nth-child(odd){left:22%}.ingr:nth-child(even){left:78%}.ingr:nth-child(1),.ingr:nth-child(2){top:17%}.ingr:nth-child(3),.ingr:nth-child(4){top:35%}.ingr:nth-child(5){left:50%;top:26%}.p-cauldron{width:min(78vw,360px)}.p-sub{top:9%}}
+@media (min-width:760px){.fact p{white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){.ingr{transition:none}.p-me{transition:opacity .9s}.ingr-in,.cauldron .fire{animation:none}}
+.back-potions{font:700 13px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;background:none;border:1px solid #6B5F52;color:#E8DCC4;padding:10px 18px;border-radius:999px;cursor:pointer}
+.back-potions:hover{border-color:#E8DCC4}
+/* the film's way back to the potion shelf, pinned to the corner while you scroll */
+.home-btn{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));top:calc(12px + env(safe-area-inset-top,0px));z-index:10;font:700 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#F1E6D0;background:rgb(28 25 22/.78);border:1px solid rgb(241 230 208/.35);padding:9px 15px;border-radius:999px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .2s}
+.home-btn:hover,.home-btn:focus-visible{border-color:#F1E6D0;outline:0}
+body.intro .home-btn{display:none}
+@media (prefers-reduced-motion:reduce){#choose,#personal,.potion{transition:none}.potion .surface,.potion .bub{animation:none}}
+
+/* a small pill under the final reel: back to the potion shelf */
+.potion-pill-wrap{display:flex;justify-content:center;margin:-28px auto 56px}
+.potion-pill{display:inline-flex;align-items:center;gap:14px;padding:14px 30px 14px 20px;border:1.5px solid var(--ink);border-radius:999px;background:var(--cream);color:var(--ink);font:700 24px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 14px rgb(30 20 10/.12);transition:transform .2s,box-shadow .2s}
+.potion-pill svg{width:38px;height:38px;flex:none}
+@media (max-width:759px){.potion-pill{font-size:min(16px,3.7vw);letter-spacing:.06em;white-space:nowrap;gap:10px;padding:12px 20px 12px 14px}.potion-pill svg{width:28px;height:28px}}
+.potion-pill:hover,.potion-pill:focus-visible{transform:translateY(-2px) rotate(-1deg);box-shadow:0 10px 20px rgb(30 20 10/.18);outline:0}
+.potion-pill:hover svg{animation:pill-tip .6s ease-in-out}
+@keyframes pill-tip{40%{transform:rotate(-18deg)}70%{transform:rotate(8deg)}}
+/* ---- the menu: a viewfinder overlay ---- */
+.endcard{position:relative;max-width:1100px;margin:0 auto 56px;height:min(88vh,760px);padding:clamp(14px,3vw,30px);border-radius:6px;background:radial-gradient(ellipse at center,rgb(10 14 19/.45),rgb(10 14 19/.9) 85%),linear-gradient(rgb(10 14 19/.58),rgb(10 14 19/.58)),url(photos/interrupt-nyc-stage.jpg) center 30%/cover,#0A0E13;overflow:hidden;color:#F2F4F6;box-shadow:0 14px 30px rgb(30 20 10/.18)}
+@media (max-width:759px){.endcard{height:620px}}
+.endcard::before{content:"";position:absolute;inset:0;background:inherit;filter:blur(3px);transform:scale(1.03);z-index:0}
+.endcard .vf{z-index:1}
+.endcard .menu-inner{text-shadow:0 2px 14px rgb(0 0 0/.6)}
+.vf{position:relative;width:100%;height:100%;display:grid;place-items:center}
+.corner{position:absolute;width:34px;height:34px;border:2px solid rgb(255 255 255/.8)}
+.tl{left:0;top:0;border-right:0;border-bottom:0}.tr{right:0;top:0;border-left:0;border-bottom:0}.bl{left:0;bottom:0;border-right:0;border-top:0}.br{right:0;bottom:0;border-left:0;border-top:0}
+.osd{position:absolute;font:700 13px var(--f-mono);letter-spacing:.14em;color:rgb(255 255 255/.85)}
+.rec-osd{left:46px;top:8px}.rec-osd i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF3B30;margin-right:4px;animation:blink 1.2s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.bat{right:46px;top:8px}.tc{left:46px;bottom:8px}.sp{right:46px;bottom:8px}
+.menu-inner{text-align:center}
+.menu-inner h1{font:400 clamp(56px,12vw,120px)/.9 var(--f-title);letter-spacing:.05em;margin:0 0 .25em}
+.menu-inner .quote{font:italic 400 clamp(17px,2.2vw,21px)/1.45 var(--f-body);color:#C9D2DA;margin:0 0 2.2rem}
+.menu-list{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.menu-list a,.menu-list button{text-decoration:none;position:relative;font:500 clamp(22px,3.4vw,30px)/1.3 var(--f-body);letter-spacing:0;color:rgb(255 255 255/.6);background:none;border:0;padding:.1em 1.2em;cursor:pointer;transition:color .2s}
+.menu-list a::before,.menu-list button::before{content:"\25B6";position:absolute;left:0;top:50%;font-size:.5em;transform:translateY(-50%);opacity:0;color:#FF3B30;transition:opacity .2s}
+.menu-list a:hover,.menu-list a:focus-visible,.menu-list button:hover,.menu-list button:focus-visible{color:#fff;outline:0}
+.menu-list a:hover::before,.menu-list a:focus-visible::before,.menu-list button:hover::before,.menu-list button:focus-visible::before{opacity:1}
+
+body.intro{overflow:hidden}
+#film{padding-top:40px}
+@media (prefers-reduced-motion:reduce){#room,#menu,svg.cam{transition:none}.beam,.rec,.rec-osd i{animation:none!important}}
+
+/* sketch layer: hand-drawn doodles + outlines that "boil" by swapping between three wobble filters */
+.s-title{--sk:#EADFC4}.s-role{--sk:#5A4E44}.s-talks{--sk:#F3EBD8}.s-shorts{--sk:#EDE6DA}.s-blogs{--sk:#3A3430}.s-game{--sk:#EBD3C8}.s-bloop{--sk:#E9DFCC}.s-bts{--sk:#E2D3A6}.s-post{--sk:#CFC4B2}
+.dd,.sk-frame{position:absolute;z-index:1;pointer-events:none;overflow:visible;fill:none;stroke:var(--sk,#EDE6DA);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:url(#sk-c1);animation:skboil .9s infinite}
+.dd{opacity:.7}
+.sk-frame{z-index:2;stroke-width:2.4}
+/* faded campus sketches behind the animals: Brown on the bear's side, Columbia on the lion's */
+.s-role .campus{z-index:0;bottom:14px;width:min(16%,185px);opacity:.5;stroke-width:1.7}
+.s-role .brown-hall{left:5%;stroke:#6B4630}
+.s-role .columbia-hall{right:5%;stroke:#2E5B87}
+.dd.star{opacity:1;stroke-width:2}
+.s-shorts .dd.star{stroke:#A98263}
+.dd .ht{stroke-width:1.2;opacity:.65}
+.dd text{fill:var(--sk,#EDE6DA);stroke:none;font:italic 500 23px var(--f-body)}
+.s-role :is(.dd,.sk-frame),.s-blogs :is(.dd,.sk-frame){filter:url(#sk-p1);animation-name:skboilp}
+@keyframes skboil{0%{filter:url(#sk-c1)}33%{filter:url(#sk-c2)}66%{filter:url(#sk-c3)}}
+@keyframes skboilp{0%{filter:url(#sk-p1)}33%{filter:url(#sk-p2)}66%{filter:url(#sk-p3)}}
+.boil-off :is(.dd,.sk-frame){animation:none}
+@media (min-width:760px){.s-title h1{transform:translate(clamp(24px,5vw,72px),-28px)}}
+.m-only{display:none}
+@media (max-width:759px){.ticket .main b{font-size:20px;line-height:1.2}.m-br{display:block}.m-hide{display:none}.m-only{display:inline}}
+/* click the title card: each click piles copies of the original sketched books on top (three times); each copy boils through the same three hand-drawn frames */
+.s-title .screen{cursor:pointer}.s-title.full .screen{cursor:auto}
+.s-title .stacks{position:absolute;inset:0;pointer-events:none}
+.s-title .stack{visibility:hidden;opacity:0}
+.s-title .stack.in{visibility:visible;opacity:1;animation:stack-drop .6s cubic-bezier(.3,1.35,.55,1)}
+@keyframes stack-drop{0%{opacity:0;transform:translateY(-12%)}55%{opacity:1}100%{transform:none}}
+.s-title .bk{position:absolute;left:80.18%;width:16.79%;height:14.53%}
+.s-title .bk.fl{transform:scaleX(-1)}
+.s-title .bk img{position:absolute;inset:0;width:100%;height:100%;display:none}
+.s-title .cut:not([data-f]) .bk .on0,.s-title .cut[data-f="0"] .bk .on0,.s-title .cut[data-f="1"] .bk .on1,.s-title .cut[data-f="2"] .bk .on2{display:block}
+@media (prefers-reduced-motion:reduce){.s-title .stack.in{animation:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* the J's cap stroke runs both ways, and "Weng" is tipped back level (the font drifts downhill) */
+h1 .j{position:relative;display:inline-block}
+h1 .j::after{display:none;content:"";position:absolute;left:46%;top:.05em;width:.4em;height:.1em;border-radius:.05em;background:currentColor;transform:rotate(-5deg)}
+h1 .w{display:inline-block}
+.s-title h1,.menu-inner h1{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.04em;text-transform:uppercase;filter:url(#sk-wob)}  /* movie-poster caps, gently hand-drawn */
+.menu-inner h1{filter:url(#sk-wob-sm);letter-spacing:.07em;padding-left:.07em}
+.menu-inner .cap{padding-left:.16em}   /* letter-spacing trails the last letter; balance it so the line reads centred */
+@media (max-width:759px){.s-title h1{filter:url(#sk-wob-sm);letter-spacing:.07em}}
+.pixt svg{display:block;width:min(100%,460px);height:auto;color:#F3E6E0}
+@media (max-width:759px){.pixt svg{margin:0 auto;width:min(100%,330px)}}
+.s-game .dd{opacity:.85}
+.s-game .ghost g{animation:float 3.6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.s-game .castle{opacity:.85}
+.s-game .monitor{position:relative;border:0;border-radius:0;box-shadow:none;background:none;padding:14px;--sk:#C9B2F2}
+.s-game .monitor .thumb,.s-game .monitor iframe{border-radius:0}
+.s-game .note{left:50%;translate:-50% 0;top:-46px;width:170px;opacity:1;--sk:#E9EED7}
+.s-game .note text{font-size:22px}
+.script{box-shadow:none}
+@media (max-width:759px){.dd.lg{display:none}.s-game .dd{display:none}.dd,.sk-frame{animation:none}}
+@media (prefers-reduced-motion:reduce){.dd,.sk-frame,.s-game .ghost g{animation:none}}
+</style>
+</head>
+<body class="intro">
+<svg class="sk-defs" width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="sk-c1" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.6" result="d"/></filter><filter id="sk-c2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.6" result="d"/></filter><filter id="sk-c3" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="11" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.6" result="d"/></filter><filter id="sk-p1" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.4" result="d"/></filter><filter id="sk-p2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="7" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.4" result="d"/></filter><filter id="sk-p3" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="11" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.4" result="d"/></filter><filter id="sk-wob" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="1" seed="4" result="n"/><feDisplacementMap in="SourceAlpha" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="w"/><feMorphology in="w" operator="dilate" radius="2" result="thick"/><feGaussianBlur in="thick" stdDeviation="3.2" result="soft"/><feComponentTransfer in="soft" result="round"><feFuncA type="linear" slope="8" intercept="-3.6"/></feComponentTransfer><feFlood flood-color="#F0E2C4"/><feComposite in2="round" operator="in"/></filter><filter id="sk-wob-sm" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="1" seed="4" result="n"/><feDisplacementMap in="SourceAlpha" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G" result="w"/><feMorphology in="w" operator="dilate" radius=".5" result="thick"/><feGaussianBlur in="thick" stdDeviation="1.4" result="soft"/><feComponentTransfer in="soft" result="round"><feFuncA type="linear" slope="8" intercept="-3.6"/></feComponentTransfer><feFlood flood-color="#F0E2C4"/><feComposite in2="round" operator="in"/></filter><filter id="sk-ink" x="-3%" y="-3%" width="106%" height="106%"><feGaussianBlur in="SourceGraphic" stdDeviation="3.2" result="bl"/><feComponentTransfer in="bl" result="round"><feFuncA type="linear" slope="5" intercept="-2"/></feComponentTransfer><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="6" result="n"/><feDisplacementMap in="round" in2="n" scale="0" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".28" numOctaves="1" seed="11" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -16 13.4" result="holes"/><feComposite in="d" in2="holes" operator="in"/></filter><filter id="sk-rough" x="-3%" y="-3%" width="106%" height="106%"><feMorphology in="SourceGraphic" operator="dilate" radius="1.8" result="m"/><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="1" seed="3" result="n"/><feDisplacementMap in="m" in2="n" scale="3.5"/></filter><filter id="sk-w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter><filter id="sk-t" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="5" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="2.2" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.6" result="grain"/><feComposite in="d" in2="grain" operator="in"/></filter><filter id="chalk-pull" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="2.4" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.75" result="grain"/><feComposite in="d" in2="grain" operator="in"/></filter><filter id="wob" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"><animate id="boil" attributeName="seed" values="3;7;11;5" dur=".42s" calcMode="discrete" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="4.2"/></filter><filter id="wob-still" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4.2"/></filter><filter id="chalk" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3.4" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.75" result="grain"/><feComposite in="d" in2="grain" operator="in"/></filter><filter id="lc-fill"><feFlood flood-color="#F2EEE6"/><feComposite in2="SourceAlpha" operator="in"/></filter></svg>
+<!-- opening: a dim room, one spotlight, a camcorder. Click anywhere to roll. -->
+<button class="home-btn" id="home-btn" aria-label="Back to home">&larr; Home</button>
+<section id="room" aria-label="Jess Weng">
+  <div class="beam"></div><div class="pool"></div>
+  <div class="inbeam">
+  <svg class="cord" viewBox="0 0 120 330" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g class="ink" filter="url(#wob)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 -1700C29 -600 31 -40 30 60C28 120 32 180 30 254"/>
+    <path d="M24 256Q30 249 36 256L35 280Q30 287 25 280Z"/>
+    <path class="thin" d="M27 262v12"/>
+      </g></svg>
+  <svg class="cam" viewBox="60 60 300 240" role="img" aria-label="A doodle of a camcorder on a tripod under a spotlight">
+    
+    <g class="ink" filter="url(#wob)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- body -->
+      <path d="M152 112Q150 108 156 107L292 106Q300 106 301 114L302 182Q302 190 294 190L158 191Q150 191 150 183Z"/>
+      <path d="M154 110 291 109M151 186 296 188" class="thin"/>
+      <!-- handle -->
+      <path d="M174 107V95Q174 88 181 88L274 87Q282 87 282 95V106"/>
+      <path d="M186 96 270 95" class="thin"/>
+      <!-- lens barrel and lens -->
+      <path d="M150 127 104 125Q98 125 98 131L99 170Q99 176 105 176L150 174"/>
+      <path d="M116 126 117 175M130 126 131 175" class="thin"/>
+      <ellipse cx="98" cy="150" rx="11" ry="27"/>
+      <ellipse cx="96" cy="150" rx="5.5" ry="16" class="thin"/>
+      <path d="M93 140Q92 145 93 149" class="thin"/>
+      <!-- side screen, buttons, tape door -->
+      <path d="M208 122 268 121 269 166 209 167Z"/>
+      <path d="M214 128 262 127M214 134 248 134" class="thin faint"/>
+      <circle cx="245" cy="180" r="2.5" class="thin"/><circle cx="256" cy="180" r="2.5" class="thin"/><circle cx="267" cy="180" r="2.5" class="thin"/>
+      <path d="M166 176 196 176" class="thin"/>
+      <!-- tripod -->
+      <path d="M206 191 205 199 246 199 245 191"/>
+      <path d="M226 199 183 290M226 199 226 293M226 199 268 290"/>
+      <path d="M204 246 248 246" class="thin faint"/>
+    </g>
+    <circle class="rec" cx="288" cy="121" r="4.4"/>
+    <text x="162" y="166" class="tag" font-family="Courier Prime,monospace" font-size="9" letter-spacing="1">JW-CAM</text>
+  </svg>
+  </div>
+</section>
+
+<section id="choose" hidden aria-label="Pick a potion">
+  <svg class="choose-q" viewBox="-3 0 193 30" role="img" aria-label="Pick your potion"><g filter="url(#chalk-pull)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M 0 10V 27M 0 13C 2 9 9 9 9 15C 9 21 2 21 0 17M 14 10V 20M 14 5.5v 0.6M 27 12C 25 9 19 9 19 15C 19 21 25 21 27 18M 31 3V 20M 38 10L 31.5 16M 33.5 14.5L 39 20M 52 10V 16C 52 20 59 20 59.5 15M 59.5 10V 24C 59.5 28 54 28 52 25M 68.5 10C 63.5 10 63.5 20 68.5 20C 73.5 20 73.5 10 68.5 10M 77 10V 17C 77 21 83 21 84.5 16M 84.5 10V 20M 89 10V 20M 89 14C 90 10 94 9 96 11M 108 10V 27M 108 13C 110 9 117 9 117 15C 117 21 110 21 108 17M 125.5 10C 120.5 10 120.5 20 125.5 20C 130.5 20 130.5 10 125.5 10M 136.5 4V 18C 136.5 20 139 21 141 19M 134 10H 140M 145 10V 20M 145 5.5v 0.6M 154.5 10C 149.5 10 149.5 20 154.5 20C 159.5 20 159.5 10 154.5 10M 163 20V 10M 163 14C 164 9 170 9 170 14V 20M 175.5 19.5v 0.6M 180.5 19.5v 0.6M 185.5 19.5v 0.6"/></g></svg>
+  <div class="potions">
+    <button class="potion pro" data-pick="pro" aria-label="Professional: open my work">
+      <svg viewBox="0 0 200 300" aria-hidden="true"><defs><clipPath id="pro-clip"><path d="M84 80V110C30 124 14 180 36 224C60 268 140 268 164 224C186 180 170 124 116 110V80Z"/></clipPath></defs><g clip-path="url(#pro-clip)"><g class="fill"><rect class="liquid" x="0" y="132" width="200" height="170" fill="#8FB08A"/><path class="surface" d="M0 134C50 126 100 142 150 132S200 134 210 134V140H0Z" fill="#A9C6A2"/></g><circle class="bub" cx="80" cy="240" r="4" style="--d:0s;--t:2.6s" fill="none" stroke="#E4EED9" stroke-width="1.6"/><circle class="bub" cx="110" cy="250" r="3" style="--d:0.9s;--t:3.1s" fill="none" stroke="#E4EED9" stroke-width="1.6"/><circle class="bub" cx="128" cy="236" r="5" style="--d:1.7s;--t:2.8s" fill="none" stroke="#E4EED9" stroke-width="1.6"/><circle class="bub" cx="96" cy="252" r="2.5" style="--d:2.3s;--t:2.4s" fill="none" stroke="#E4EED9" stroke-width="1.6"/></g><g class="ink" filter="url(#wob)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M84 80V110C30 124 14 180 36 224C60 268 140 268 164 224C186 180 170 124 116 110V80"/><path d="M78 80C88 76 112 76 122 80M78 80C88 85 112 85 122 80"/><path d="M86 78V58C86 52 114 52 114 58V78"/><path class="thin" d="M90 64H110M90 72H110"/><path class="thin faint" d="M58 156C50 174 50 196 58 214"/></g><g class="tag" transform="rotate(-3 100 198)"><path class="card" d="M56.8915 184H143.1085Q143.1085 189 148.1085 189V207Q143.1085 207 143.1085 212H56.8915Q56.8915 207 51.8915 207V189Q56.8915 189 56.8915 184Z"/><path class="rule" d="M59.8915 188.5H140.1085M59.8915 207.5H140.1085" fill="none"/><path class="word" transform="translate(62.89 204.3) scale(0.0165)" d="M170 -701Q280 -768 296.0 -768.0Q312 -768 346.5 -727.0Q381 -686 381 -653V-342Q381 -335 301.5 -303.0Q222 -271 170 -255V-154Q170 -117 178.0 -101.0Q186 -85 211 -85V-54L6 32L-10 0Q12 0 32 -26Q50 -51 50 -102V-620Q50 -681 9 -689V-711L110 -768Q130 -760 150.0 -739.0Q170 -718 170 -701ZM209 -672Q191 -672 170 -657V-302Q196 -302 228.0 -318.5Q260 -335 260 -353V-598Q260 -672 209 -672ZM422 -510 532 -570Q539 -568 548.5 -564.5Q558 -561 574.5 -545.0Q591 -529 591 -509Q596 -511 638.5 -540.5Q681 -570 693 -570Q725 -570 753.0 -528.0Q781 -486 781 -451V-402L678 -344L661 -358Q661 -442 645 -454Q627 -467 591 -467V-148Q591 -87 632 -79V-57L531 0Q509 -9 490.0 -29.5Q471 -50 471 -68V-400Q471 -444 455.5 -466.0Q440 -488 422 -488ZM851 -146V-478Q851 -485 965.0 -527.5Q1079 -570 1096.0 -570.0Q1113 -570 1147.5 -529.0Q1182 -488 1182 -455V-93Q1182 -85 1072.5 -42.5Q963 0 938.5 0.0Q914 0 882.5 -43.0Q851 -86 851 -146ZM1022 -92Q1041 -92 1061 -108V-403Q1061 -477 1010 -477Q990 -477 971 -462V-166Q971 -92 1022 -92ZM1282 -657Q1282 -676 1384.0 -722.5Q1486 -769 1508 -769Q1516 -769 1521.0 -761.5Q1526 -754 1529 -748L1538 -729Q1545 -716 1552 -704Q1565 -680 1585 -680V-660Q1569 -653 1542 -638Q1479 -604 1474 -604Q1459 -604 1446.5 -648.0Q1434 -692 1420 -692Q1402 -692 1402 -662V-515H1504V-491L1454 -466H1402V-148Q1402 -87 1443 -79V-57L1342 0Q1320 -9 1301.0 -29.5Q1282 -50 1282 -68V-466H1221V-488L1282 -515ZM1847 -570Q1852 -570 1872.0 -554.5Q1892 -539 1912.0 -511.5Q1932 -484 1932 -458V-290Q1932 -272 1879.0 -246.0Q1826 -220 1776.5 -203.5Q1727 -187 1723 -187Q1723 -110 1790 -92Q1823 -84 1869 -84V-55Q1705 0 1694 0Q1664 0 1633.0 -42.5Q1602 -85 1602 -142V-478Q1602 -485 1716.0 -527.5Q1830 -570 1847 -570ZM1722 -463V-232Q1812 -257 1812 -340V-411Q1812 -439 1799.0 -458.5Q1786 -478 1766.0 -478.0Q1746 -478 1722 -463ZM2073 -219Q2048 -219 2030.0 -257.0Q2012 -295 2012 -350V-458Q2012 -477 2117.0 -523.5Q2222 -570 2238 -570Q2247 -570 2254.0 -559.5Q2261 -549 2265.0 -542.5Q2269 -536 2277.5 -520.5Q2286 -505 2292 -495Q2305 -471 2325 -471V-451Q2309 -444 2283 -430Q2219 -395 2214 -395Q2199 -395 2181.5 -444.0Q2164 -493 2150 -493Q2132 -493 2132 -463V-340Q2132 -300 2150 -300Q2154 -300 2212.0 -326.0Q2270 -352 2282 -352Q2306 -352 2324.5 -313.5Q2343 -275 2343 -215V-102Q2343 -83 2228.5 -36.5Q2114 10 2097 10Q2090 10 2083.5 -2.5Q2077 -15 2065.5 -41.0Q2054 -67 2043 -85Q2030 -109 2010 -109V-129Q2026 -136 2053 -150Q2116 -185 2121 -185Q2136 -185 2158.5 -126.0Q2181 -67 2195 -67Q2205 -67 2214.0 -75.0Q2223 -83 2223 -97V-222Q2223 -267 2198 -267Q2190 -267 2135.0 -243.0Q2080 -219 2073 -219ZM2478 -219Q2453 -219 2435.0 -257.0Q2417 -295 2417 -350V-458Q2417 -477 2522.0 -523.5Q2627 -570 2643 -570Q2652 -570 2659.0 -559.5Q2666 -549 2670.0 -542.5Q2674 -536 2682.5 -520.5Q2691 -505 2697 -495Q2710 -471 2730 -471V-451Q2714 -444 2688 -430Q2624 -395 2619 -395Q2604 -395 2586.5 -444.0Q2569 -493 2555 -493Q2537 -493 2537 -463V-340Q2537 -300 2555 -300Q2559 -300 2617.0 -326.0Q2675 -352 2687 -352Q2711 -352 2729.5 -313.5Q2748 -275 2748 -215V-102Q2748 -83 2633.5 -36.5Q2519 10 2502 10Q2495 10 2488.5 -2.5Q2482 -15 2470.5 -41.0Q2459 -67 2448 -85Q2435 -109 2415 -109V-129Q2431 -136 2458 -150Q2521 -185 2526 -185Q2541 -185 2563.5 -126.0Q2586 -67 2600 -67Q2610 -67 2619.0 -75.0Q2628 -83 2628 -97V-222Q2628 -267 2603 -267Q2595 -267 2540.0 -243.0Q2485 -219 2478 -219ZM2957 -502V-148Q2957 -87 2998 -79V-57L2897 0Q2875 -9 2856.0 -29.5Q2837 -50 2837 -68V-422Q2837 -483 2796 -491V-513L2897 -570Q2919 -561 2938.0 -540.5Q2957 -520 2957 -502ZM2822 -695V-756Q2822 -759 2863.5 -774.5Q2905 -790 2911.5 -790.0Q2918 -790 2930.5 -773.0Q2943 -756 2943 -738V-665Q2943 -662 2903.0 -646.5Q2863 -631 2854.0 -631.0Q2845 -631 2833.5 -648.5Q2822 -666 2822 -695ZM3057 -146V-478Q3057 -485 3171.0 -527.5Q3285 -570 3302.0 -570.0Q3319 -570 3353.5 -529.0Q3388 -488 3388 -455V-93Q3388 -85 3278.5 -42.5Q3169 0 3144.5 0.0Q3120 0 3088.5 -43.0Q3057 -86 3057 -146ZM3228 -92Q3247 -92 3267 -108V-403Q3267 -477 3216 -477Q3196 -477 3177 -462V-166Q3177 -92 3228 -92ZM3488 -68V-407Q3488 -440 3474.0 -464.0Q3460 -488 3439 -488V-510Q3446 -511 3548 -571Q3555 -569 3565.0 -565.5Q3575 -562 3591.5 -546.0Q3608 -530 3608 -509Q3614 -512 3642 -528Q3716 -570 3730 -570Q3762 -570 3790.0 -528.0Q3818 -486 3818 -451V-148Q3818 -93 3867 -83V-61L3758 0Q3736 -9 3717.0 -29.5Q3698 -50 3698 -68V-358Q3698 -414 3685.5 -443.5Q3673 -473 3641 -473L3608 -467V-148Q3608 -87 3649 -79V-57L3548 0Q3526 -9 3507.0 -29.5Q3488 -50 3488 -68ZM4228 -438V-155Q4228 -118 4240.0 -103.5Q4252 -89 4277 -83V-61L4168 0Q4146 -9 4127.0 -29.5Q4108 -50 4108 -67L3983 0Q3980 -2 3974.0 -5.5Q3968 -9 3953.5 -20.5Q3939 -32 3928 -45Q3898 -78 3898 -120V-284Q3898 -300 3950.0 -325.0Q4002 -350 4054 -366L4107 -383Q4107 -440 4077.0 -462.5Q4047 -485 3961 -485V-515Q4116 -570 4135 -570Q4168 -570 4198.0 -527.0Q4228 -484 4228 -438ZM4108 -112V-338Q4083 -329 4070.5 -323.0Q4058 -317 4044 -304Q4018 -280 4018 -221V-156Q4018 -130 4033.5 -113.5Q4049 -97 4068.0 -97.0Q4087 -97 4108 -112ZM4448 -701V-148Q4448 -87 4489 -79V-57L4388 0Q4366 -9 4347.0 -29.5Q4328 -50 4328 -68V-621Q4328 -682 4287 -690V-712L4388 -769Q4410 -760 4429.0 -739.5Q4448 -719 4448 -701Z"/></g></svg>
+    </button>
+    <button class="potion per" data-pick="per" aria-label="Personal">
+      <svg viewBox="0 0 200 300" aria-hidden="true"><defs><clipPath id="per-clip"><path d="M88 110C30 116 14 170 28 216C42 262 158 262 172 216C186 170 170 116 112 110Z"/></clipPath></defs><g clip-path="url(#per-clip)"><g class="fill"><rect class="liquid" x="0" y="128" width="200" height="170" fill="#C98E9B"/><path class="surface" d="M0 130C50 122 100 138 150 128S200 130 210 130V136H0Z" fill="#DDA9B4"/></g><circle class="bub" cx="84" cy="236" r="3.5" style="--d:0.4s;--t:2.9s" fill="none" stroke="#F6E3E7" stroke-width="1.6"/><circle class="bub" cx="116" cy="244" r="4" style="--d:1.3s;--t:2.5s" fill="none" stroke="#F6E3E7" stroke-width="1.6"/><circle class="bub" cx="100" cy="250" r="2.5" style="--d:2.1s;--t:3.2s" fill="none" stroke="#F6E3E7" stroke-width="1.6"/><circle class="bub" cx="130" cy="230" r="3" style="--d:0.2s;--t:2.7s" fill="none" stroke="#F6E3E7" stroke-width="1.6"/></g><g class="ink" filter="url(#wob)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M88 110C30 116 14 170 28 216C42 262 158 262 172 216C186 170 170 116 112 110"/><path d="M88 110V72M112 110V72"/><path d="M82 72C92 68 108 68 118 72M82 72C92 77 108 77 118 72"/><path d="M90 70C85 58 91 46 100 46C109 46 115 58 110 70"/><path class="thin" d="M94 58Q100 54 106 58"/><path class="thin faint" d="M52 152C46 170 48 194 56 210"/></g><g class="tag" transform="rotate(3 100 204)"><path class="card" d="M68.2435 190H131.75650000000002Q131.75650000000002 195 136.75650000000002 195V213Q131.75650000000002 213 131.75650000000002 218H68.2435Q68.2435 213 63.2435 213V195Q68.2435 195 68.2435 190Z"/><path class="rule" d="M71.2435 194.5H128.75650000000002M71.2435 213.5H128.75650000000002" fill="none"/><path class="word" transform="translate(74.24 210.3) scale(0.0165)" d="M170 -701Q280 -768 296.0 -768.0Q312 -768 346.5 -727.0Q381 -686 381 -653V-342Q381 -335 301.5 -303.0Q222 -271 170 -255V-154Q170 -117 178.0 -101.0Q186 -85 211 -85V-54L6 32L-10 0Q12 0 32 -26Q50 -51 50 -102V-620Q50 -681 9 -689V-711L110 -768Q130 -760 150.0 -739.0Q170 -718 170 -701ZM209 -672Q191 -672 170 -657V-302Q196 -302 228.0 -318.5Q260 -335 260 -353V-598Q260 -672 209 -672ZM716 -570Q721 -570 741.0 -554.5Q761 -539 781.0 -511.5Q801 -484 801 -458V-290Q801 -272 748.0 -246.0Q695 -220 645.5 -203.5Q596 -187 592 -187Q592 -110 659 -92Q692 -84 738 -84V-55Q574 0 563 0Q533 0 502.0 -42.5Q471 -85 471 -142V-478Q471 -485 585.0 -527.5Q699 -570 716 -570ZM591 -463V-232Q681 -257 681 -340V-411Q681 -439 668.0 -458.5Q655 -478 635.0 -478.0Q615 -478 591 -463ZM847 -510 957 -570Q964 -568 973.5 -564.5Q983 -561 999.5 -545.0Q1016 -529 1016 -509Q1021 -511 1063.5 -540.5Q1106 -570 1118 -570Q1150 -570 1178.0 -528.0Q1206 -486 1206 -451V-402L1103 -344L1086 -358Q1086 -442 1070 -454Q1052 -467 1016 -467V-148Q1016 -87 1057 -79V-57L956 0Q934 -9 915.0 -29.5Q896 -50 896 -68V-400Q896 -444 880.5 -466.0Q865 -488 847 -488ZM1322 -219Q1297 -219 1279.0 -257.0Q1261 -295 1261 -350V-458Q1261 -477 1366.0 -523.5Q1471 -570 1487 -570Q1496 -570 1503.0 -559.5Q1510 -549 1514.0 -542.5Q1518 -536 1526.5 -520.5Q1535 -505 1541 -495Q1554 -471 1574 -471V-451Q1558 -444 1532 -430Q1468 -395 1463 -395Q1448 -395 1430.5 -444.0Q1413 -493 1399 -493Q1381 -493 1381 -463V-340Q1381 -300 1399 -300Q1403 -300 1461.0 -326.0Q1519 -352 1531 -352Q1555 -352 1573.5 -313.5Q1592 -275 1592 -215V-102Q1592 -83 1477.5 -36.5Q1363 10 1346 10Q1339 10 1332.5 -2.5Q1326 -15 1314.5 -41.0Q1303 -67 1292 -85Q1279 -109 1259 -109V-129Q1275 -136 1302 -150Q1365 -185 1370 -185Q1385 -185 1407.5 -126.0Q1430 -67 1444 -67Q1454 -67 1463.0 -75.0Q1472 -83 1472 -97V-222Q1472 -267 1447 -267Q1439 -267 1384.0 -243.0Q1329 -219 1322 -219ZM1681 -146V-478Q1681 -485 1795.0 -527.5Q1909 -570 1926.0 -570.0Q1943 -570 1977.5 -529.0Q2012 -488 2012 -455V-93Q2012 -85 1902.5 -42.5Q1793 0 1768.5 0.0Q1744 0 1712.5 -43.0Q1681 -86 1681 -146ZM1852 -92Q1871 -92 1891 -108V-403Q1891 -477 1840 -477Q1820 -477 1801 -462V-166Q1801 -92 1852 -92ZM2112 -68V-407Q2112 -440 2098.0 -464.0Q2084 -488 2063 -488V-510Q2070 -511 2172 -571Q2179 -569 2189.0 -565.5Q2199 -562 2215.5 -546.0Q2232 -530 2232 -509Q2238 -512 2266 -528Q2340 -570 2354 -570Q2386 -570 2414.0 -528.0Q2442 -486 2442 -451V-148Q2442 -93 2491 -83V-61L2382 0Q2360 -9 2341.0 -29.5Q2322 -50 2322 -68V-358Q2322 -414 2309.5 -443.5Q2297 -473 2265 -473L2232 -467V-148Q2232 -87 2273 -79V-57L2172 0Q2150 -9 2131.0 -29.5Q2112 -50 2112 -68ZM2852 -438V-155Q2852 -118 2864.0 -103.5Q2876 -89 2901 -83V-61L2792 0Q2770 -9 2751.0 -29.5Q2732 -50 2732 -67L2607 0Q2604 -2 2598.0 -5.5Q2592 -9 2577.5 -20.5Q2563 -32 2552 -45Q2522 -78 2522 -120V-284Q2522 -300 2574.0 -325.0Q2626 -350 2678 -366L2731 -383Q2731 -440 2701.0 -462.5Q2671 -485 2585 -485V-515Q2740 -570 2759 -570Q2792 -570 2822.0 -527.0Q2852 -484 2852 -438ZM2732 -112V-338Q2707 -329 2694.5 -323.0Q2682 -317 2668 -304Q2642 -280 2642 -221V-156Q2642 -130 2657.5 -113.5Q2673 -97 2692.0 -97.0Q2711 -97 2732 -112ZM3072 -701V-148Q3072 -87 3113 -79V-57L3012 0Q2990 -9 2971.0 -29.5Q2952 -50 2952 -68V-621Q2952 -682 2911 -690V-712L3012 -769Q3034 -760 3053.0 -739.5Q3072 -719 3072 -701Z"/></g></svg>
+    </button>
+  </div>
+</section>
+<section id="personal" hidden aria-label="Personal">
+  <button class="back-potions">&larr; Home</button>
+  <button class="p-next" aria-label="Next"><svg viewBox="0 0 90 60" aria-hidden="true"><g filter="url(#chalk-pull)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M8 36C28 18 52 42 78 26"/><path pathLength="1" d="M64 14L79 26L66 40"/></g></svg></button>
+  <div class="p-pan">
+  <svg class="p-sub p-sub-drag" viewBox="-3 0 347 30" role="img" aria-label="Drag the items into the cauldron"><g filter="url(#chalk-pull)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M 7.5 3V 20M 7.5 13C 5 9 0 10 0 15C 0 21 6 21 7.5 16M 12 10V 20M 12 14C 13 10 17 9 19 11M 29.5 12C 27 9 22 10 22 15C 22 21 28 21 29.5 16M 29.5 10V 20M 41.5 12C 39 9 34 10 34 15C 34 20 40 20 41.5 16M 41.5 10V 24C 41.5 28 36 28 34 25M 57.5 4V 18C 57.5 20 60 21 62 19M 55 10H 61M 65 3V 20M 65 14C 66 9 72 9 72 14V 20M 77 15H 85C 85 10 78 9 77 14C 76 20 82 21 85 18M 99 10V 20M 99 5.5v 0.6M 106.5 4V 18C 106.5 20 109 21 111 19M 104 10H 110M 114 15H 122C 122 10 115 9 114 14C 113 20 119 21 122 18M 126 20V 10M 126 13C 127 9 132 9 132 13V 20M 132 13C 133 9 138 9 138 13V 20M 149 11C 147 9 142 9 142 12.5C 142 15.5 149 14.5 149 17.5C 149 21 143 21 142 18.5M 163 10V 20M 163 5.5v 0.6M 168 20V 10M 168 14C 169 9 175 9 175 14V 20M 182.5 4V 18C 182.5 20 185 21 187 19M 180 10H 186M 194.5 10C 189.5 10 189.5 20 194.5 20C 199.5 20 199.5 10 194.5 10M 214.5 4V 18C 214.5 20 217 21 219 19M 212 10H 218M 222 3V 20M 222 14C 223 9 229 9 229 14V 20M 234 15H 242C 242 10 235 9 234 14C 233 20 239 21 242 18M 263 12C 261 9 255 9 255 15C 255 21 261 21 263 18M 274.5 12C 272 9 267 10 267 15C 267 21 273 21 274.5 16M 274.5 10V 20M 279 10V 17C 279 21 285 21 286.5 16M 286.5 10V 20M 292 3V 20M 304.5 3V 20M 304.5 13C 302 9 297 10 297 15C 297 21 303 21 304.5 16M 309 10V 20M 309 14C 310 10 314 9 316 11M 323.5 10C 318.5 10 318.5 20 323.5 20C 328.5 20 328.5 10 323.5 10M 332 20V 10M 332 14C 333 9 339 9 339 14V 20"/></g></svg><svg class="p-sub p-sub-tap" viewBox="-3 0 413 30" role="img" aria-label="Tap to add the items into the cauldron"><g filter="url(#chalk-pull)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M 2.5 4V 18C 2.5 20 5 21 7 19M 0 10H 6M 17.5 12C 15 9 10 10 10 15C 10 21 16 21 17.5 16M 17.5 10V 20M 22 10V 27M 22 13C 24 9 31 9 31 15C 31 21 24 21 22 17M 46.5 4V 18C 46.5 20 49 21 51 19M 44 10H 50M 58.5 10C 53.5 10 53.5 20 58.5 20C 63.5 20 63.5 10 58.5 10M 83.5 12C 81 9 76 10 76 15C 76 21 82 21 83.5 16M 83.5 10V 20M 95.5 3V 20M 95.5 13C 93 9 88 10 88 15C 88 21 94 21 95.5 16M 107.5 3V 20M 107.5 13C 105 9 100 10 100 15C 100 21 106 21 107.5 16M 123.5 4V 18C 123.5 20 126 21 128 19M 121 10H 127M 131 3V 20M 131 14C 132 9 138 9 138 14V 20M 143 15H 151C 151 10 144 9 143 14C 142 20 148 21 151 18M 165 10V 20M 165 5.5v 0.6M 172.5 4V 18C 172.5 20 175 21 177 19M 170 10H 176M 180 15H 188C 188 10 181 9 180 14C 179 20 185 21 188 18M 192 20V 10M 192 13C 193 9 198 9 198 13V 20M 198 13C 199 9 204 9 204 13V 20M 215 11C 213 9 208 9 208 12.5C 208 15.5 215 14.5 215 17.5C 215 21 209 21 208 18.5M 229 10V 20M 229 5.5v 0.6M 234 20V 10M 234 14C 235 9 241 9 241 14V 20M 248.5 4V 18C 248.5 20 251 21 253 19M 246 10H 252M 260.5 10C 255.5 10 255.5 20 260.5 20C 265.5 20 265.5 10 260.5 10M 280.5 4V 18C 280.5 20 283 21 285 19M 278 10H 284M 288 3V 20M 288 14C 289 9 295 9 295 14V 20M 300 15H 308C 308 10 301 9 300 14C 299 20 305 21 308 18M 329 12C 327 9 321 9 321 15C 321 21 327 21 329 18M 340.5 12C 338 9 333 10 333 15C 333 21 339 21 340.5 16M 340.5 10V 20M 345 10V 17C 345 21 351 21 352.5 16M 352.5 10V 20M 358 3V 20M 370.5 3V 20M 370.5 13C 368 9 363 10 363 15C 363 21 369 21 370.5 16M 375 10V 20M 375 14C 376 10 380 9 382 11M 389.5 10C 384.5 10 384.5 20 389.5 20C 394.5 20 394.5 10 389.5 10M 398 20V 10M 398 14C 399 9 405 9 405 14V 20"/></g></svg>
+  <div class="p-bottle"><svg viewBox="0 0 200 300" aria-hidden="true"><defs><clipPath id="per-clip2"><path d="M88 110C30 116 14 170 28 216C42 262 158 262 172 216C186 170 170 116 112 110Z"/></clipPath></defs><g clip-path="url(#per-clip2)"><g class="fill"><rect class="liquid" x="0" y="128" width="200" height="170" fill="#C98E9B"/><path class="surface" d="M0 130C50 122 100 138 150 128S200 130 210 130V136H0Z" fill="#DDA9B4"/></g><circle class="bub" cx="84" cy="236" r="3.5" style="--d:0.4s;--t:2.9s" fill="none" stroke="#F6E3E7" stroke-width="1.6"/><circle class="bub" cx="116" cy="244" r="4" style="--d:1.3s;--t:2.5s" fill="none" stroke="#F6E3E7" stroke-width="1.6"/><circle class="bub" cx="100" cy="250" r="2.5" style="--d:2.1s;--t:3.2s" fill="none" stroke="#F6E3E7" stroke-width="1.6"/><circle class="bub" cx="130" cy="230" r="3" style="--d:0.2s;--t:2.7s" fill="none" stroke="#F6E3E7" stroke-width="1.6"/></g><g class="ink" filter="url(#wob)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M88 110C30 116 14 170 28 216C42 262 158 262 172 216C186 170 170 116 112 110"/><path d="M88 110V72M112 110V72"/><path d="M82 72C92 68 108 68 118 72M82 72C92 77 108 77 118 72"/><path class="thin faint" d="M52 152C46 170 48 194 56 210"/></g><g class="cork ink" filter="url(#wob)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M90 70C85 58 91 46 100 46C109 46 115 58 110 70"/><path class="thin" d="M94 58Q100 54 106 58"/></g><g class="tag" transform="rotate(3 100 204)"><path class="card" d="M68.2435 190H131.75650000000002Q131.75650000000002 195 136.75650000000002 195V213Q131.75650000000002 213 131.75650000000002 218H68.2435Q68.2435 213 63.2435 213V195Q68.2435 195 68.2435 190Z"/><path class="rule" d="M71.2435 194.5H128.75650000000002M71.2435 213.5H128.75650000000002" fill="none"/><path class="word" transform="translate(74.24 210.3) scale(0.0165)" d="M170 -701Q280 -768 296.0 -768.0Q312 -768 346.5 -727.0Q381 -686 381 -653V-342Q381 -335 301.5 -303.0Q222 -271 170 -255V-154Q170 -117 178.0 -101.0Q186 -85 211 -85V-54L6 32L-10 0Q12 0 32 -26Q50 -51 50 -102V-620Q50 -681 9 -689V-711L110 -768Q130 -760 150.0 -739.0Q170 -718 170 -701ZM209 -672Q191 -672 170 -657V-302Q196 -302 228.0 -318.5Q260 -335 260 -353V-598Q260 -672 209 -672ZM716 -570Q721 -570 741.0 -554.5Q761 -539 781.0 -511.5Q801 -484 801 -458V-290Q801 -272 748.0 -246.0Q695 -220 645.5 -203.5Q596 -187 592 -187Q592 -110 659 -92Q692 -84 738 -84V-55Q574 0 563 0Q533 0 502.0 -42.5Q471 -85 471 -142V-478Q471 -485 585.0 -527.5Q699 -570 716 -570ZM591 -463V-232Q681 -257 681 -340V-411Q681 -439 668.0 -458.5Q655 -478 635.0 -478.0Q615 -478 591 -463ZM847 -510 957 -570Q964 -568 973.5 -564.5Q983 -561 999.5 -545.0Q1016 -529 1016 -509Q1021 -511 1063.5 -540.5Q1106 -570 1118 -570Q1150 -570 1178.0 -528.0Q1206 -486 1206 -451V-402L1103 -344L1086 -358Q1086 -442 1070 -454Q1052 -467 1016 -467V-148Q1016 -87 1057 -79V-57L956 0Q934 -9 915.0 -29.5Q896 -50 896 -68V-400Q896 -444 880.5 -466.0Q865 -488 847 -488ZM1322 -219Q1297 -219 1279.0 -257.0Q1261 -295 1261 -350V-458Q1261 -477 1366.0 -523.5Q1471 -570 1487 -570Q1496 -570 1503.0 -559.5Q1510 -549 1514.0 -542.5Q1518 -536 1526.5 -520.5Q1535 -505 1541 -495Q1554 -471 1574 -471V-451Q1558 -444 1532 -430Q1468 -395 1463 -395Q1448 -395 1430.5 -444.0Q1413 -493 1399 -493Q1381 -493 1381 -463V-340Q1381 -300 1399 -300Q1403 -300 1461.0 -326.0Q1519 -352 1531 -352Q1555 -352 1573.5 -313.5Q1592 -275 1592 -215V-102Q1592 -83 1477.5 -36.5Q1363 10 1346 10Q1339 10 1332.5 -2.5Q1326 -15 1314.5 -41.0Q1303 -67 1292 -85Q1279 -109 1259 -109V-129Q1275 -136 1302 -150Q1365 -185 1370 -185Q1385 -185 1407.5 -126.0Q1430 -67 1444 -67Q1454 -67 1463.0 -75.0Q1472 -83 1472 -97V-222Q1472 -267 1447 -267Q1439 -267 1384.0 -243.0Q1329 -219 1322 -219ZM1681 -146V-478Q1681 -485 1795.0 -527.5Q1909 -570 1926.0 -570.0Q1943 -570 1977.5 -529.0Q2012 -488 2012 -455V-93Q2012 -85 1902.5 -42.5Q1793 0 1768.5 0.0Q1744 0 1712.5 -43.0Q1681 -86 1681 -146ZM1852 -92Q1871 -92 1891 -108V-403Q1891 -477 1840 -477Q1820 -477 1801 -462V-166Q1801 -92 1852 -92ZM2112 -68V-407Q2112 -440 2098.0 -464.0Q2084 -488 2063 -488V-510Q2070 -511 2172 -571Q2179 -569 2189.0 -565.5Q2199 -562 2215.5 -546.0Q2232 -530 2232 -509Q2238 -512 2266 -528Q2340 -570 2354 -570Q2386 -570 2414.0 -528.0Q2442 -486 2442 -451V-148Q2442 -93 2491 -83V-61L2382 0Q2360 -9 2341.0 -29.5Q2322 -50 2322 -68V-358Q2322 -414 2309.5 -443.5Q2297 -473 2265 -473L2232 -467V-148Q2232 -87 2273 -79V-57L2172 0Q2150 -9 2131.0 -29.5Q2112 -50 2112 -68ZM2852 -438V-155Q2852 -118 2864.0 -103.5Q2876 -89 2901 -83V-61L2792 0Q2770 -9 2751.0 -29.5Q2732 -50 2732 -67L2607 0Q2604 -2 2598.0 -5.5Q2592 -9 2577.5 -20.5Q2563 -32 2552 -45Q2522 -78 2522 -120V-284Q2522 -300 2574.0 -325.0Q2626 -350 2678 -366L2731 -383Q2731 -440 2701.0 -462.5Q2671 -485 2585 -485V-515Q2740 -570 2759 -570Q2792 -570 2822.0 -527.0Q2852 -484 2852 -438ZM2732 -112V-338Q2707 -329 2694.5 -323.0Q2682 -317 2668 -304Q2642 -280 2642 -221V-156Q2642 -130 2657.5 -113.5Q2673 -97 2692.0 -97.0Q2711 -97 2732 -112ZM3072 -701V-148Q3072 -87 3113 -79V-57L3012 0Q2990 -9 2971.0 -29.5Q2952 -50 2952 -68V-621Q2952 -682 2911 -690V-712L3012 -769Q3034 -760 3053.0 -739.5Q3072 -719 3072 -701Z"/></g></svg></div>
+  <svg class="p-stream" aria-hidden="true"><path pathLength="1" d=""/></svg>
+  <div class="p-cauldron"><svg class="cauldron" viewBox="0 0 300 240" aria-hidden="true"><g class="fire"><path d="M110 236C104 222 116 214 112 202C124 212 128 222 124 236M140 236C132 216 150 204 146 188C162 204 166 222 158 236M176 236C170 222 182 214 180 204C190 214 194 224 188 236" fill="#9B7FD4" opacity=".8"/></g><path class="pot" d="M30 64C24 150 70 206 150 206C230 206 276 150 270 64Z" fill="#171312"/><ellipse class="brew" cx="150" cy="64" rx="112" ry="17" fill="#C98E9B"/><g class="cbubs"><circle cx="110" cy="62" r="5" style="--d:0s" fill="none" stroke="#F6E3E7" stroke-width="2"/><circle cx="150" cy="62" r="4" style="--d:0.7s" fill="none" stroke="#F6E3E7" stroke-width="2"/><circle cx="186" cy="62" r="6" style="--d:1.3s" fill="none" stroke="#F6E3E7" stroke-width="2"/><circle cx="132" cy="62" r="3" style="--d:1.9s" fill="none" stroke="#F6E3E7" stroke-width="2"/><circle cx="170" cy="62" r="3.5" style="--d:0.4s" fill="none" stroke="#F6E3E7" stroke-width="2"/></g><g class="ink" filter="url(#wob)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M30 64C24 150 70 206 150 206C230 206 276 150 270 64"/><ellipse cx="150" cy="64" rx="124" ry="22"/><ellipse cx="150" cy="64" rx="112" ry="17" class="thin"/><path d="M84 196L72 222M216 196L228 222M150 206V224"/></g><g class="pot-name" filter="url(#wob)" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(115 112) scale(1.65)"><path d="M8 3V21C8 26 1 26 0 22M12 15H20C20 10 13 9 12 14C11 20 17 21 20 18M31 11C29 9 24 9 24 12.5C24 15.5 31 14.5 31 17.5C31 21 25 21 24 18.5M42 11C40 9 35 9 35 12.5C35 15.5 42 14.5 42 17.5C42 21 36 21 35 18.5"/><path class="thin faint" d="M54 100C56 136 74 166 100 182"/></g></svg><div class="fact" aria-live="polite"><svg class="wisp" viewBox="0 0 120 90" aria-hidden="true"><g filter="url(#chalk-pull)" fill="none" stroke-linecap="round"><path pathLength="1" d="M60 88C48 74 72 66 58 52C46 40 70 32 60 18"/><path pathLength="1" d="M44 86C36 76 52 70 44 60"/><path pathLength="1" d="M78 86C86 76 70 68 80 58"/></g></svg><p></p></div><div class="smoke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="p-me-clip"><img class="p-me" src="photos/jess-full.webp" alt="Jess Weng"></div></div>
+  <div class="ingrs"><div class="ingr" data-name="beli" data-fact="Big back" style="--x:33%;--y:34%" aria-label="The Beli app" role="button" tabindex="0"><div class="ingr-in"><svg viewBox="0 0 100 100"><rect x="24" y="24" width="52" height="52" rx="13" fill="#F6F3EC"/><g class="ink" filter="url(#wob)" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="24" width="52" height="52" rx="13"/></g><text x="50" y="56" text-anchor="middle" class="beli-txt">Beli</text></svg></div></div><div class="ingr" data-name="perfume" data-fact="Loves jasmine and white tea scents" style="--x:67%;--y:33%" aria-label="Perfume bottle" role="button" tabindex="0"><div class="ingr-in"><svg viewBox="0 0 100 100"><path d="M28 46H72V86Q72 94 64 94H36Q28 94 28 86Z" fill="#D9A7B5" opacity=".75"/><path d="M40 38V24H60V38Z" fill="#C9B37E"/><g class="ink" filter="url(#wob)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M28 46H72V86Q72 94 64 94H36Q28 94 28 86Z"/><path d="M44 46V38H56V46M40 38V24H60V38Z"/><path d="M60 30H70"/><circle cx="76" cy="30" r="6"/><path class="thin" d="M38 62H62V78H38Z"/><path class="thin faint" d="M34 54V82"/></g></svg></div></div><div class="ingr" data-name="matcha" data-fact="Loves earl grey matcha" style="--x:29%;--y:58%" aria-label="Iced matcha" role="button" tabindex="0"><div class="ingr-in"><svg viewBox="0 0 100 100"><path d="M30 34H70L65 92H35Z" fill="#E9EEDC" opacity=".55"/><path d="M31.5 50H68.5L65 92H35Z" fill="#8DB36A" opacity=".9"/><path d="M33.6 74H66.4L65 92H35Z" fill="#EEF2E2" opacity=".85"/><path d="M40 44h9v9h-9zM53 48h9v9h-9zM45 58h8v8h-8z" fill="#F4F7EE" opacity=".55"/><g class="ink" filter="url(#wob)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M30 34H70L65 92H35Z"/><path d="M27 34H73M28 28H72L73 34"/><path d="M57 10L62 26"/><path class="thin" d="M40 44h9v9h-9zM53 48h9v9h-9zM45 58h8v8h-8z"/><path class="thin faint" d="M36 40L39 86"/></g><path d="M56 4L61 22" stroke="#8DB36A" stroke-width="5" stroke-linecap="round"/></svg></div></div><div class="ingr" data-name="boots" data-fact="Signature knee-high boots" style="--x:71%;--y:57%" aria-label="Brown knee-high boots" role="button" tabindex="0"><div class="ingr-in"><svg viewBox="0 0 110 100"><path d="M40 6H60V64C60 68 64 70 74 72C84 74 88 79 88 86V93H40Z" fill="#4A2E1F"/><path d="M20 8H40V66C40 70 44 72 54 74C64 76 68 81 68 88V95H20Z" fill="#57372A"/><g class="ink" filter="url(#wob)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M40 6H60V64C60 68 64 70 74 72C84 74 88 79 88 86V93H68"/><path d="M20 8H40V66C40 70 44 72 54 74C64 76 68 81 68 88V95H20Z"/><path class="thin" d="M20 16H40M40 14H60M20 88H28V95M54 74V95"/></g></svg></div></div><div class="ingr" data-name="dye" data-fact="Frequently changes hair colour" style="--x:50%;--y:24%" aria-label="Box of hair dye" role="button" tabindex="0"><div class="ingr-in"><svg viewBox="0 0 100 100"><path d="M22 26L74 20L80 88L28 94Z" fill="#B4879F"/><path d="M30 60L70 56L72 76L32 80Z" fill="#EFE4CC"/><g class="ink" filter="url(#wob)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 26L74 20L80 88L28 94Z"/><path d="M22 26L30 14L80 10L74 20M80 10L84 78L80 88"/><path class="thin" d="M30 60L70 56L72 76L32 80Z"/></g><text x="51" y="72" text-anchor="middle" transform="rotate(-5 51 70)" class="dye-txt">HAIR DYE</text><circle cx="40" cy="40" r="7" fill="#7A4E8C"/><circle cx="56" cy="38" r="7" fill="#D7A85E"/></svg></div></div></div>
+  </div>
+  <div class="p-story" aria-label="A bit about me"><div class="story-row"><figure class="st st-map"><svg class="map" viewBox="-8 -8 123 216" aria-hidden="true"><g filter="url(#chalk-pull)"><path pathLength="1" d="M80.3 0.0 L86.5 0.0 L92.7 7.7 L101.2 10.0 L103.5 11.6 L107.3 14.7 L107.3 19.3 L102.7 22.4 L98.1 27.8 L98.1 33.2 L100.4 40.2 L100.4 47.1 L94.2 62.5 L89.6 68.7 L87.3 74.1 L85.7 88.0 L84.2 91.9 L82.6 101.9 L75.7 125.9 L69.5 140.5 L64.9 149.0 L55.6 156.8 L51.0 166.0 L47.9 175.3 L47.9 194.6 L47.1 196.1 L41.7 200.0 L38.6 200.0 L37.1 198.5 L36.3 196.1 L37.1 186.9 L33.2 177.6 L29.3 173.0 L21.6 169.1 L16.2 164.5 L12.4 158.3 L7.7 139.8 L4.6 136.7 L0.0 134.4 L0.0 127.4 L1.5 126.6 L6.2 113.5 L6.9 95.0 L7.7 94.2 L7.7 90.3 L10.0 85.7 L18.5 75.7 L36.3 44.0 L44.8 36.3 L53.3 18.5 L57.1 14.7 L61.8 12.4 L72.6 9.3 L80.3 0.8Z"/></g></svg><figcaption><svg class="place" viewBox="0 0 200 40" aria-label="Taiwan"><text x="100" y="30" text-anchor="middle" filter="url(#chalk-pull)">Taiwan</text></svg><span>Family is Taiwanese</span></figcaption></figure><svg class="st st-arrow" viewBox="0 0 80 44" aria-hidden="true"><g filter="url(#chalk-pull)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M4 26C22 12 44 32 70 20"/><path pathLength="1" d="M58 10L71 20L60 31"/></g></svg><figure class="st st-map"><svg class="map" viewBox="-8 -8 124 216" aria-hidden="true"><g filter="url(#chalk-pull)"><path pathLength="1" d="M31.3 0.0 L36.4 0.2 L40.0 1.8 L41.4 4.0 L40.5 9.9 L42.3 11.2 L49.0 11.7 L50.4 13.3 L51.5 18.7 L51.3 23.2 L50.2 31.0 L47.7 38.0 L48.1 39.8 L49.3 39.8 L55.1 34.6 L59.4 32.4 L63.2 32.4 L69.1 35.1 L73.8 30.6 L78.5 27.9 L83.0 27.9 L87.3 29.7 L89.5 31.9 L90.7 35.8 L96.7 41.8 L97.2 55.6 L105.3 64.8 L108.0 71.3 L107.1 79.6 L103.3 84.6 L100.6 85.3 L96.3 84.1 L83.7 83.5 L77.6 84.1 L67.5 93.6 L66.1 98.3 L66.4 103.0 L70.6 108.9 L70.9 113.8 L72.9 118.1 L70.0 117.7 L58.5 108.4 L49.0 107.5 L45.9 106.2 L45.2 102.8 L46.3 97.2 L45.0 95.6 L37.6 95.6 L34.6 97.6 L35.5 101.0 L34.6 106.4 L34.9 113.8 L29.7 122.4 L27.2 129.4 L24.1 143.3 L24.1 148.3 L25.6 150.3 L29.0 150.3 L31.7 152.8 L33.1 157.7 L36.2 162.0 L37.1 169.9 L40.0 175.7 L48.1 183.4 L51.5 182.5 L55.1 184.7 L61.9 192.1 L62.1 194.6 L61.0 196.9 L58.3 198.2 L53.5 196.9 L50.6 199.8 L48.4 200.0 L47.0 198.4 L47.5 193.7 L46.3 191.5 L39.6 188.1 L36.0 189.2 L34.9 188.8 L30.1 182.9 L27.7 182.0 L24.7 179.3 L20.0 169.4 L17.5 166.3 L15.5 165.4 L14.6 171.2 L13.0 172.6 L11.0 172.1 L10.8 157.5 L11.7 151.4 L14.6 144.0 L17.3 133.2 L26.1 120.6 L27.2 112.9 L26.1 108.9 L22.0 101.7 L22.5 92.5 L21.8 90.4 L19.1 87.1 L13.0 82.3 L10.3 76.5 L10.8 71.8 L14.8 67.9 L15.7 61.2 L19.1 57.8 L16.9 57.4 L14.6 55.6 L12.1 48.1 L4.0 37.6 L0.0 28.8 L2.5 25.0 L4.0 16.4 L6.7 11.5 L9.7 10.1 L17.5 9.2 L22.7 4.7 L26.8 3.4 L28.8 1.1 L31.0 0.2Z"/></g></svg><figcaption><svg class="place" viewBox="0 0 200 40" aria-label="Thailand"><text x="100" y="30" text-anchor="middle" filter="url(#chalk-pull)">Thailand</text></svg><span>But born and raised<br>in Thailand</span></figcaption></figure><svg class="st st-arrow" viewBox="0 0 80 44" aria-hidden="true"><g filter="url(#chalk-pull)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M4 26C22 12 44 32 70 20"/><path pathLength="1" d="M58 10L71 20L60 31"/></g></svg><figure class="st st-photo"><div class="ph"><img src="photos/me-brown.jpg?v=2" alt="Jess at Brown with her graduation cap"><svg class="phframe" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M-2 -1.5C30 -2.6 70 -.8 101 -2.5C102.2 30 100.6 70 102 101.5C70 102.6 30 100.8 -1.5 102C-2.4 70 -.6 30 -2 -1.5"/></svg></div><figcaption><span>Studied Computer Science at Brown University</span></figcaption></figure><svg class="st st-arrow" viewBox="0 0 80 44" aria-hidden="true"><g filter="url(#chalk-pull)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M4 26C22 12 44 32 70 20"/><path pathLength="1" d="M58 10L71 20L60 31"/></g></svg><figure class="st st-photo"><div class="ph"><img src="photos/me-columbia.jpg?v=3" alt="Jess in a Columbia graduation gown in the snow"><svg class="phframe" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M-2 -1.5C30 -2.6 70 -.8 101 -2.5C102.2 30 100.6 70 102 101.5C70 102.6 30 100.8 -1.5 102C-2.4 70 -.6 30 -2 -1.5"/></svg></div><figcaption><span>Studied Business Analytics at Columbia University</span></figcaption></figure></div></div>
+  <div class="p-story p-story2" aria-label="Random facts about me"><div class="story-wrap"><svg class="story-title" viewBox="0 0 440 50" role="img" aria-label="Random facts about me"><text x="220" y="38" text-anchor="middle" filter="url(#chalk-pull)">Random facts about me</text></svg><div class="story-row"><figure class="st st-photo"><div class="ph"><img src="photos/me-swim.jpg?v=4" alt="Jess snorkelling next to a sea turtle"><svg class="phframe" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M-2 -1.5C30 -2.6 70 -.8 101 -2.5C102.2 30 100.6 70 102 101.5C70 102.6 30 100.8 -1.5 102C-2.4 70 -.6 30 -2 -1.5"/></svg></div><figcaption><span>Fast in water</span></figcaption></figure><figure class="st st-photo"><div class="ph"><img src="photos/me-hike.jpg" alt="A line of hikers climbing a glacier in Iceland"><svg class="phframe" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M-2 -1.5C30 -2.6 70 -.8 101 -2.5C102.2 30 100.6 70 102 101.5C70 102.6 30 100.8 -1.5 102C-2.4 70 -.6 30 -2 -1.5"/></svg></div><figcaption><span>Slow on land</span></figcaption></figure><figure class="st st-photo"><div class="ph"><img src="photos/me-ski.jpg?v=4" alt="Jess skiing on a snowy slope"><svg class="phframe" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M-2 -1.5C30 -2.6 70 -.8 101 -2.5C102.2 30 100.6 70 102 101.5C70 102.6 30 100.8 -1.5 102C-2.4 70 -.6 30 -2 -1.5"/></svg></div><figcaption><span>But says yes to any plan<br>(even if I’m terrible at it)</span></figcaption></figure></div></div></div>
+  <div class="p-story p-story3" aria-label="That’s all for now"><div class="thanks"><svg class="thanks-t" viewBox="0 0 560 70" role="img" aria-label="That’s all for now!"><text x="280" y="50" text-anchor="middle" filter="url(#chalk-pull)">that’s all for now!</text></svg><div class="socs"><a class="soc" href="https://www.linkedin.com/in/jessweng" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 80 80" aria-hidden="true"><g filter="url(#chalk-pull)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M18 8H62C68 8 72 12 72 18V62C72 68 68 72 62 72H18C12 72 8 68 8 62V18C8 12 12 8 18 8Z"/><path pathLength="1" d="M25 36V58"/><path pathLength="1" d="M25 24v.6"/><path pathLength="1" d="M37 58V36M37 44C40 37 54 35 54 46V58"/></g></svg></a><a class="soc" href="https://x.com/jess_weng18" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg viewBox="0 0 80 80" aria-hidden="true"><g filter="url(#chalk-pull)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M18 8H62C68 8 72 12 72 18V62C72 68 68 72 62 72H18C12 72 8 68 8 62V18C8 12 12 8 18 8Z"/><path pathLength="1" d="M24 22L56 58"/><path pathLength="1" d="M56 22L24 58"/></g></svg></a></div></div></div>
+</section>
+
+<main id="film">
+<section class="scene s-title" aria-label="Title">
+  <div class="screen">
+    <span class="slate">Scene 01</span>
+    <h1><span class="j">J</span>ess <span class="w">Weng</span></h1>
+    <div class="cut" role="img" aria-label="Jess Weng"><img class="ol o0" src="photos/jess-outline-0.png?v=5" alt=""><img class="ol o1" src="photos/jess-outline-1.png?v=5" alt=""><img class="ol o2" src="photos/jess-outline-2.png?v=5" alt=""><img class="me" src="photos/jess-cutout-base.png" alt=""><span class="stacks"><span class="stack"><span class="bk fl" style="top:40.40%"><img class="on2" src="photos/books-0.png" alt=""><img class="on0" src="photos/books-1.png" alt=""><img class="on1" src="photos/books-2.png" alt=""></span></span><span class="stack"><span class="bk" style="top:26.99%"><img class="on1" src="photos/books-0.png" alt=""><img class="on2" src="photos/books-1.png" alt=""><img class="on0" src="photos/books-2.png" alt=""></span></span><span class="stack"><span class="bk fl" style="top:13.58%"><img class="on0" src="photos/books-0.png" alt=""><img class="on1" src="photos/books-1.png" alt=""><img class="on2" src="photos/books-2.png" alt=""></span><span class="bk" style="top:0.17%"><img class="on2" src="photos/books-0.png" alt=""><img class="on0" src="photos/books-1.png" alt=""><img class="on1" src="photos/books-2.png" alt=""></span></span></span><svg class="hi" viewBox="0 0 110 80" aria-hidden="true"><g filter="url(#chalk)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" style="--d:0.00s;--t:0.55s" d="M12 12C14 28 13 46 12 64C12.3 58 12.4 52 12.5 47C17 37 27 35 28.5 46 29.5 53 28.5 59 30 64"/><path class="dot" pathLength="1" style="--d:0.62s;--t:0.08s" d="M41.5 27.5l.6.4"/><path pathLength="1" style="--d:0.74s;--t:0.22s" d="M42 40C41.5 48 41.5 56 43 64"/><path pathLength="1" style="--d:1.02s;--t:0.26s" d="M60 10C58.5 24 58.5 36 59.5 49"/><path class="dot" pathLength="1" style="--d:1.34s;--t:0.08s" d="M59.6 61.5l.6.4"/><path class="spark" pathLength="1" style="--d:1.50s;--t:0.14s" d="M76 22l9-9"/><path class="spark" pathLength="1" style="--d:1.60s;--t:0.14s" d="M80 35l12-1"/><path class="spark" pathLength="1" style="--d:1.70s;--t:0.14s" d="M74 9l3-9"/><g transform="translate(1.6 -1.2) rotate(1.5 50 40)"><path class="ghost" pathLength="1" style="--d:0.04s;--t:0.55s" d="M12 12C14 28 13 46 12 64C12.3 58 12.4 52 12.5 47C17 37 27 35 28.5 46 29.5 53 28.5 59 30 64"/><path class="ghost" pathLength="1" style="--d:0.66s;--t:0.08s" d="M41.5 27.5l.6.4"/><path class="ghost" pathLength="1" style="--d:0.78s;--t:0.22s" d="M42 40C41.5 48 41.5 56 43 64"/><path class="ghost" pathLength="1" style="--d:1.06s;--t:0.26s" d="M60 10C58.5 24 58.5 36 59.5 49"/><path class="ghost" pathLength="1" style="--d:1.38s;--t:0.08s" d="M59.6 61.5l.6.4"/><path class="ghost" pathLength="1" style="--d:1.54s;--t:0.14s" d="M76 22l9-9"/><path class="ghost" pathLength="1" style="--d:1.64s;--t:0.14s" d="M80 35l12-1"/><path class="ghost" pathLength="1" style="--d:1.74s;--t:0.14s" d="M74 9l3-9"/></g></g></svg></div>
+  </div>
+</section>
+
+<section class="scene s-role" aria-label="LangChain">
+  <div class="screen">
+    <span class="slate">Scene 02</span><svg class="dd lg campus brown-hall" viewBox="0 -8 220 206" aria-hidden="true"><defs><mask id="brick-m" maskUnits="userSpaceOnUse" x="0" y="-10" width="220" height="210"><path d="M14 196V100H206V196ZM80 100V70H140V100Z" fill="#fff"/><path d="M86 96V82.05Q90.5 74.85 95 82.05V96ZM98 96V82.05Q102.5 74.85 107 82.05V96ZM110 96V82.05Q114.5 74.85 119 82.05V96ZM122 96V82.05Q126.5 74.85 131 82.05V96ZM20 140V118.95Q25.5 110.15 31 118.95V140ZM34 140V118.95Q39.5 110.15 45 118.95V140ZM48 140V118.95Q53.5 110.15 59 118.95V140ZM96 140V118.95Q101.5 110.15 107 118.95V140ZM113 140V118.95Q118.5 110.15 124 118.95V140ZM161 140V118.95Q166.5 110.15 172 118.95V140ZM175 140V118.95Q180.5 110.15 186 118.95V140ZM189 140V118.95Q194.5 110.15 200 118.95V140ZM30 184V161.4Q36.0 151.8 42 161.4V184ZM56 184V161.4Q62.0 151.8 68 161.4V184ZM152 184V161.4Q158.0 151.8 164 161.4V184ZM178 184V161.4Q184.0 151.8 190 161.4V184ZM99 196V169.9Q110.0 152.3 121 169.9V196Z" fill="#000"/></mask></defs><path d="M2 196C70 194 150 197 218 195M14 196V100H206V196M80 196V70H140V196M76 64H144M78 70H142M80 64L110 4L140 64M93 38H127M89 46H131M110 4V-5M10 101L28 78H80M140 78H192L210 101M36 97L46 76L56 97M164 97L174 76L184 97M20 100V82H27V92M14 106H206M14 146H206M14 150H206M84 98V83Q110 64 136 83V98M94 196V162Q110 142 126 162V196M96 190H124M98 193H122M86 96V82.05Q90.5 74.85 95 82.05V96ZM98 96V82.05Q102.5 74.85 107 82.05V96ZM110 96V82.05Q114.5 74.85 119 82.05V96ZM122 96V82.05Q126.5 74.85 131 82.05V96ZM20 140V118.95Q25.5 110.15 31 118.95V140ZM34 140V118.95Q39.5 110.15 45 118.95V140ZM48 140V118.95Q53.5 110.15 59 118.95V140ZM96 140V118.95Q101.5 110.15 107 118.95V140ZM113 140V118.95Q118.5 110.15 124 118.95V140ZM161 140V118.95Q166.5 110.15 172 118.95V140ZM175 140V118.95Q180.5 110.15 186 118.95V140ZM189 140V118.95Q194.5 110.15 200 118.95V140ZM30 184V161.4Q36.0 151.8 42 161.4V184ZM56 184V161.4Q62.0 151.8 68 161.4V184ZM152 184V161.4Q158.0 151.8 164 161.4V184ZM178 184V161.4Q184.0 151.8 190 161.4V184ZM99 196V169.9Q110.0 152.3 121 169.9V196Z"/><path d="M43 84a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M171 84a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M41 96V90H45V96M47 96V90H51V96M169 96V90H173V96M175 96V90H179V96"/><g mask="url(#brick-m)"><path class="ht" d="M-200 206L-90 64M-193 206L-83 64M-186 206L-76 64M-179 206L-69 64M-172 206L-62 64M-165 206L-55 64M-158 206L-48 64M-151 206L-41 64M-144 206L-34 64M-137 206L-27 64M-130 206L-20 64M-123 206L-13 64M-116 206L-6 64M-109 206L1 64M-102 206L8 64M-95 206L15 64M-88 206L22 64M-81 206L29 64M-74 206L36 64M-67 206L43 64M-60 206L50 64M-53 206L57 64M-46 206L64 64M-39 206L71 64M-32 206L78 64M-25 206L85 64M-18 206L92 64M-11 206L99 64M-4 206L106 64M3 206L113 64M10 206L120 64M17 206L127 64M24 206L134 64M31 206L141 64M38 206L148 64M45 206L155 64M52 206L162 64M59 206L169 64M66 206L176 64M73 206L183 64M80 206L190 64M87 206L197 64M94 206L204 64M101 206L211 64M108 206L218 64M115 206L225 64M122 206L232 64M129 206L239 64M136 206L246 64M143 206L253 64M150 206L260 64M157 206L267 64M164 206L274 64M171 206L281 64M178 206L288 64M185 206L295 64M192 206L302 64M199 206L309 64M206 206L316 64M213 206L323 64M220 206L330 64M227 206L337 64M234 206L344 64M-40 206L-150 64M-31 206L-141 64M-22 206L-132 64M-13 206L-123 64M-4 206L-114 64M5 206L-105 64M14 206L-96 64M23 206L-87 64M32 206L-78 64M41 206L-69 64M50 206L-60 64M59 206L-51 64M68 206L-42 64M77 206L-33 64M86 206L-24 64M95 206L-15 64M104 206L-6 64M113 206L3 64M122 206L12 64M131 206L21 64M140 206L30 64M149 206L39 64M158 206L48 64M167 206L57 64M176 206L66 64M185 206L75 64M194 206L84 64M203 206L93 64M212 206L102 64M221 206L111 64M230 206L120 64M239 206L129 64M248 206L138 64M257 206L147 64M266 206L156 64M275 206L165 64M284 206L174 64M293 206L183 64M302 206L192 64M311 206L201 64M320 206L210 64M329 206L219 64" style="opacity:.32"/><path class="ht" d="M19 104h6M30 104h6M41 104h6M52 104h6M63 104h6M74 104h6M85 104h6M96 104h6M107 104h6M118 104h6M129 104h6M140 104h6M151 104h6M162 104h6M173 104h6M184 104h6M195 104h6M14 110h6M25 110h6M36 110h6M47 110h6M58 110h6M69 110h6M80 110h6M91 110h6M102 110h6M113 110h6M124 110h6M135 110h6M146 110h6M157 110h6M168 110h6M179 110h6M190 110h6M201 110h6M19 116h6M30 116h6M41 116h6M52 116h6M63 116h6M74 116h6M85 116h6M96 116h6M107 116h6M118 116h6M129 116h6M140 116h6M151 116h6M162 116h6M173 116h6M184 116h6M195 116h6M14 122h6M25 122h6M36 122h6M47 122h6M58 122h6M69 122h6M80 122h6M91 122h6M102 122h6M113 122h6M124 122h6M135 122h6M146 122h6M157 122h6M168 122h6M179 122h6M190 122h6M201 122h6M19 128h6M30 128h6M41 128h6M52 128h6M63 128h6M74 128h6M85 128h6M96 128h6M107 128h6M118 128h6M129 128h6M140 128h6M151 128h6M162 128h6M173 128h6M184 128h6M195 128h6M14 134h6M25 134h6M36 134h6M47 134h6M58 134h6M69 134h6M80 134h6M91 134h6M102 134h6M113 134h6M124 134h6M135 134h6M146 134h6M157 134h6M168 134h6M179 134h6M190 134h6M201 134h6M19 140h6M30 140h6M41 140h6M52 140h6M63 140h6M74 140h6M85 140h6M96 140h6M107 140h6M118 140h6M129 140h6M140 140h6M151 140h6M162 140h6M173 140h6M184 140h6M195 140h6M14 146h6M25 146h6M36 146h6M47 146h6M58 146h6M69 146h6M80 146h6M91 146h6M102 146h6M113 146h6M124 146h6M135 146h6M146 146h6M157 146h6M168 146h6M179 146h6M190 146h6M201 146h6M19 152h6M30 152h6M41 152h6M52 152h6M63 152h6M74 152h6M85 152h6M96 152h6M107 152h6M118 152h6M129 152h6M140 152h6M151 152h6M162 152h6M173 152h6M184 152h6M195 152h6M14 158h6M25 158h6M36 158h6M47 158h6M58 158h6M69 158h6M80 158h6M91 158h6M102 158h6M113 158h6M124 158h6M135 158h6M146 158h6M157 158h6M168 158h6M179 158h6M190 158h6M201 158h6M19 164h6M30 164h6M41 164h6M52 164h6M63 164h6M74 164h6M85 164h6M96 164h6M107 164h6M118 164h6M129 164h6M140 164h6M151 164h6M162 164h6M173 164h6M184 164h6M195 164h6M14 170h6M25 170h6M36 170h6M47 170h6M58 170h6M69 170h6M80 170h6M91 170h6M102 170h6M113 170h6M124 170h6M135 170h6M146 170h6M157 170h6M168 170h6M179 170h6M190 170h6M201 170h6M19 176h6M30 176h6M41 176h6M52 176h6M63 176h6M74 176h6M85 176h6M96 176h6M107 176h6M118 176h6M129 176h6M140 176h6M151 176h6M162 176h6M173 176h6M184 176h6M195 176h6M14 182h6M25 182h6M36 182h6M47 182h6M58 182h6M69 182h6M80 182h6M91 182h6M102 182h6M113 182h6M124 182h6M135 182h6M146 182h6M157 182h6M168 182h6M179 182h6M190 182h6M201 182h6M19 188h6M30 188h6M41 188h6M52 188h6M63 188h6M74 188h6M85 188h6M96 188h6M107 188h6M118 188h6M129 188h6M140 188h6M151 188h6M162 188h6M173 188h6M184 188h6M195 188h6M14 194h6M25 194h6M36 194h6M47 194h6M58 194h6M69 194h6M80 194h6M91 194h6M102 194h6M113 194h6M124 194h6M135 194h6M146 194h6M157 194h6M168 194h6M179 194h6M190 194h6M201 194h6"/></g><path class="ht" d="M106.0 12H114.0M103.5 17H116.5M101.0 22H119.0M98.5 27H121.5M96.0 32H124.0M93.5 37H126.5M91.0 42H129.0M88.5 47H131.5M86.0 52H134.0M83.5 57H136.5"/></svg><svg class="dd lg campus columbia-hall" viewBox="0 -8 240 206" aria-hidden="true"><path d="M2 196C70 194 170 197 238 195M44 196H196M40 191H200M36 186H204M28 186V98H212V186M8 186V122H28M212 122H232V186M50 98V112H190V98M48 98H192M58.0 114V184M63.0 114V184M57.0 114H64.0M71.5 114V184M76.5 114V184M70.5 114H77.5M85.0 114V184M90.0 114V184M84.0 114H91.0M98.5 114V184M103.5 114V184M97.5 114H104.5M112.0 114V184M117.0 114V184M111.0 114H118.0M125.5 114V184M130.5 114V184M124.5 114H131.5M139.0 114V184M144.0 114V184M138.0 114H145.0M152.5 114V184M157.5 114V184M151.5 114H158.5M166.0 114V184M171.0 114V184M165.0 114H172.0M179.5 114V184M184.5 114V184M178.5 114H185.5M70 98V60H170V98M90 96V93.0Q120.0 45.0 150 93.0V96ZM110 96V70M130 96V70M90 84H150M64 60Q120 -10 176 60ZM80 44Q120 22 160 44M72 54Q120 30 168 54M115 26V17H125V26M113 17H127M120 17V10"/><path class="ht" d="M74 66l4 -6M82 66l4 -6M90 66l4 -6M98 66l4 -6M106 66l4 -6M114 66l4 -6M122 66l4 -6M130 66l4 -6M138 66l4 -6M146 66l4 -6M154 66l4 -6M162 66l4 -6"/></svg>
+    <!-- a bear (Brown) and a lion (Columbia) wander in from either side, high-five in the middle, then head back -->
+    <div class="critters" aria-hidden="true">
+      <span class="bear"><svg viewBox="0 0 48 34"><g class="rear">
+        <g class="flag" transform="translate(0 8) translate(17 17) scale(1.4) translate(-17 -17)"><path d="M17 17V-11" stroke="#5A4030" stroke-width="1.2" stroke-linecap="round"/><g class="cloth"><path d="M17.4 -11H41l-1.6 4.2L41 -2.6H17.4Z" fill="#4E3629"/><text class="ft plain" x="28.6" y="-4.9">BROWN</text><text class="ft mirror" transform="translate(57.2 0) scale(-1 1)" x="28.6" y="-4.9">BROWN</text></g></g>
+                <g class="leg a"><rect x="10" y="23" width="5" height="10" rx="2.5" fill="var(--bear)"/></g>
+        <g class="leg b"><rect x="25" y="23" width="5" height="10" rx="2.5" fill="var(--bear)"/></g>
+        <circle cx="7" cy="16" r="2.4" fill="var(--bear)"/>
+        <ellipse cx="22" cy="19" rx="15" ry="9" fill="var(--bear)"/>
+        <g class="b-head"><circle cx="34" cy="6.5" r="2.8" fill="var(--bear)"/><circle cx="34" cy="6.5" r="1.3" fill="var(--bear-light)"/>
+        <circle cx="37" cy="12.5" r="7" fill="var(--bear)"/>
+        <ellipse cx="43.2" cy="14.6" rx="3.6" ry="2.7" fill="var(--bear-light)"/>
+        <circle cx="46.3" cy="13.9" r="1.2" fill="var(--bear-dark)"/>
+        <circle class="eye" cx="39" cy="10.8" r="1" fill="var(--bear-dark)"/><path class="happy" d="M37.8 11.3Q39 9.7 40.2 11.3" fill="none" stroke="var(--bear-dark)" stroke-width=".8" stroke-linecap="round"/></g>
+        <g class="leg b"><rect x="13" y="23" width="5" height="10" rx="2.5" fill="var(--bear)" style="filter:brightness(1.12)"/></g>
+        <g class="five"><g class="leg a"><rect x="28" y="23" width="5" height="10" rx="2.5" fill="var(--bear)" style="filter:brightness(1.12)"/><ellipse cx="30.5" cy="31" rx="1.7" ry="1.4" fill="var(--bear-light)"/></g></g>
+      </g></svg></span>
+      <span class="lion"><span class="roar">Roar!</span><svg viewBox="0 0 56 38"><g class="rear">
+        <g class="flag" transform="translate(0 8) translate(18 18) scale(1.4) translate(-18 -18)"><path d="M18 18V-12" stroke="#5A4030" stroke-width="1.2" stroke-linecap="round"/><g class="cloth"><path d="M18.4 -12H48.5l-1.6 4.2L48.5 -3.6H18.4Z" fill="#B9D9EB"/><text class="ft plain" x="32.8" y="-5.9">COLUMBIA</text><text class="ft mirror" transform="translate(65.6 0) scale(-1 1)" x="32.8" y="-5.9">COLUMBIA</text></g></g>
+                <g class="tail"><path d="M9 20C5 18 3 15 3 11" fill="none" stroke="var(--lion)" stroke-width="2" stroke-linecap="round"/><circle cx="3" cy="10" r="2.4" fill="var(--mane)"/></g>
+        <g class="leg a"><rect x="12" y="25" width="5" height="11" rx="2.5" fill="var(--lion)" style="filter:brightness(.9)"/></g>
+        <g class="leg b"><rect x="31" y="25" width="5" height="11" rx="2.5" fill="var(--lion)" style="filter:brightness(.9)"/></g>
+        <ellipse cx="24" cy="21" rx="15" ry="8.5" fill="var(--lion)"/>
+        <g class="leg b"><rect x="15" y="25" width="5" height="11" rx="2.5" fill="var(--lion)"/></g>
+        <g class="l-head">
+        <g fill="var(--mane)"><circle cx="40" cy="15" r="10"/><circle cx="33" cy="10" r="4"/><circle cx="33" cy="20" r="4"/><circle cx="40" cy="5.5" r="3.6"/><circle cx="40" cy="24.5" r="3.6"/><circle cx="46" cy="7.5" r="3.4"/><circle cx="46" cy="22.5" r="3.4"/></g>
+        <circle cx="39" cy="9" r="2" fill="var(--lion)"/>
+        <circle cx="43" cy="15" r="6.5" fill="var(--lion)"/>
+        <ellipse cx="47.5" cy="19.6" rx="2.6" ry="1.8" fill="#3A1F12"/>
+        <g class="jaw"><ellipse cx="47" cy="18.8" rx="3.1" ry="1.6" fill="var(--lion-light)"/></g>
+        <ellipse cx="47.6" cy="16.4" rx="3.1" ry="2.3" fill="var(--lion-light)"/>
+        <circle cx="50.3" cy="15.6" r="1.1" fill="#3A1F12"/>
+        <circle class="eye" cx="44.2" cy="13.2" r=".95" fill="#3A1F12"/><path class="happy" d="M43 13.7Q44.2 12.1 45.4 13.7" fill="none" stroke="#3A1F12" stroke-width=".8" stroke-linecap="round"/>
+        </g>
+      
+        <g class="five"><g class="leg a"><rect x="34" y="25" width="5" height="11" rx="2.5" fill="var(--lion)"/><ellipse cx="36.5" cy="34" rx="1.7" ry="1.4" fill="var(--lion-light)"/></g></g>
+      </g></svg></span>
+      <span class="slap"><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+    <div class="clap">
+      <div class="stick"></div><div class="base"></div>
+      <div class="rows">
+        <div class="prod"><svg class="lc-chalk" viewBox="-8 -8 176 176" aria-hidden="true"><g class="lc-boil"><image href="photos/bird.png" width="160" height="160" filter="url(#lc-fill)"/></g></svg><small>Production</small><strong>LangChain</strong></div>
+        <div><small>Role</small><strong>Education Engineer</strong></div>
+        <div class="full"><small>Prev scenes</small><strong>Computer Science @ Brown<br>Business Analytics @ Columbia</strong></div>
+      </div>
+      <p>Helping developers learn and build with LangChain.</p>
+    </div>
+  </div>
+</section>
+
+<section class="scene s-talks" aria-label="Workshops and talks">
+  <div class="screen">
+    <span class="slate">Scene 03</span><svg class="dd lg" style="left:6%;bottom:12%;width:52px" viewBox="0 0 60 100" aria-hidden="true"><path d="M20 10c0-12 20-12 20 0v26c0 12-20 12-20 0z"/><path class="ht" d="M22 16h16M22 22h16M22 28h16"/><path d="M12 34c0 16 36 16 36 0M30 50v22M18 74c8-2 16-2 24 0"/></svg><svg class="dd lg" style="right:2.5%;top:34%;width:120px" viewBox="0 0 120 74" aria-hidden="true"><path d="M10 10C40 6 90 8 112 12C114 30 113 44 110 52C80 55 50 54 34 53L18 68L22 52C14 50 10 48 9 40C8 30 8 18 10 10Z"/><path class="ht" d="M22 24C34 22 46 26 58 23S82 25 98 23M22 34C32 32 44 36 56 33S74 35 84 33M22 44C30 42 40 45 50 43"/></svg>
+    <p class="cap">Workshops &amp; talks</p>
+    <button class="flip" id="flip" hidden aria-label="Show more talks"><span class="ear" aria-hidden="true"></span><span class="lbl">more talks &rarr;</span></button>
+    <div class="tickets">
+      <div class="ticket pair"><span class="stub"><span>Nov<b>03<span class="m-hide"> &amp;</span> <span class="m-br">09</span></b></span></span><span class="main"><small>Workshop series</small><b>Agent Memory</b><span class="parts"><a href="https://events.langchain.com/on-demand/64cd2752-8cf2-415f-8e64-791dc61e39ac" target="_blank" rel="noopener">101: Context Engineering&nbsp;&#8599;</a><a href="https://goldcast.ondemand.goldcast.io/on-demand/fd1ca72d-936d-49ef-99ef-dca8c67b6aeb" target="_blank" rel="noopener">102: Context Retrieval &amp; Storage&nbsp;&#8599;</a></span></span></div>
+      <a class="ticket" href="https://maven.com/p/73db9b/beyond-simple-agents-building-with-lang-chain-deep-agents" target="_blank" rel="noopener"><span class="stub"><span>Oct<b>19</b></span></span><span class="main"><small>Invited talk</small><b>Global AI Builder Series</b></span></a>
+      <a class="ticket" href="https://www.oreilly.com/live/expert-showcase-agent-memory.html" target="_blank" rel="noopener"><span class="stub"><span>Oct<b>13</b></span></span><span class="main"><small>Invited talk</small><b>O&rsquo;Reilly Expert Showcase: Agent Memory</b></span></a>
+      <a class="ticket" href="https://events.langchain.com/on-demand/bac35c58-985f-449c-826d-d5a8474ce2fe" target="_blank" rel="noopener"><span class="stub"><span>Sep<b>17</b></span></span><span class="main"><small>Workshop</small><b>Agent Harnesses &amp; Deep Agents 101</b></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="scene s-shorts" aria-label="Short videos">
+  <div class="screen">
+    <span class="slate">Scene 04</span><svg class="dd lg star" style="left:9%;top:12%;width:38px;rotate:-8deg" viewBox="0 0 48 48" aria-hidden="true"><path d="M23.0 6.3 L34.6 39.0 L7.1 18.1 L41.4 17.7 L13.4 39.7 L25.3 5.2"/></svg><svg class="dd lg star" style="right:12%;top:14%;width:30px;rotate:6deg" viewBox="0 0 48 48" aria-hidden="true"><path d="M23.8 3.5 L35.9 40.9 L4.2 17.6 L43.5 19.8 L10.9 43.5 L24.8 4.8"/></svg><svg class="dd lg star" style="right:27%;top:8%;width:18px;rotate:-14deg" viewBox="0 0 48 48" aria-hidden="true"><path d="M24.0 5.4 L37.0 42.1 L2.6 18.8 L43.7 18.5 L12.6 42.5 L23.5 1.8"/></svg><svg class="dd lg star" style="left:16%;bottom:12%;width:26px;rotate:10deg" viewBox="0 0 48 48" aria-hidden="true"><path d="M25.5 5.2 L34.8 40.8 L7.1 18.6 L39.9 20.2 L12.6 39.4 L23.6 0.1"/></svg><svg class="dd lg star" style="right:18%;bottom:16%;width:34px;rotate:-6deg" viewBox="0 0 48 48" aria-hidden="true"><path d="M25.2 5.7 L36.2 42.4 L6.8 20.4 L40.4 18.6 L13.0 40.4 L23.3 3.2"/></svg><svg class="dd lg star" style="left:52%;bottom:9%;width:20px;rotate:18deg" viewBox="0 0 48 48" aria-hidden="true"><path d="M24.2 7.0 L36.4 42.3 L2.8 19.7 L45.5 19.3 L12.3 39.6 L23.5 0.1"/></svg>
+    <p class="cap">Shorts &middot; <span class="m-hide">five minutes or less</span><span class="m-only">&lt; 5 mins</span></p>
+    <div class="belt"><div class="strip">
+      <div class="clip"><button class="thumb" data-yt="R0ckdFjUF5U" aria-label="Play: What is an Agent Harness?"></button><p>What is an Agent Harness?</p></div>
+      <div class="clip"><button class="thumb" data-yt="bv1qgkbWhms" aria-label="Play: What is a Skill?"></button><p>What is a Skill?</p></div>
+      <div class="clip"><button class="thumb" data-yt="8gCam2-iGLc" aria-label="Play: What is Deep Agents?"></button><p>What is Deep Agents?</p></div>
+      <div class="clip"><button class="thumb" data-yt="AekKS44xBhI" aria-label="Play: What Are Subagents?"></button><p>What Are Subagents?</p></div>
+      <div class="clip"><button class="thumb" data-yt="rduH9wnXto8" aria-label="Play: Stripe's AI platform Kai was built with LangChain in 1 week"></button><p>Stripe&rsquo;s Kai, built with LangChain in 1 week</p></div>
+      <div class="clip"><button class="thumb" data-yt="Ud5RsBegyfw" aria-label="Play: How Deep Agents Manages Context"></button><p>How Deep Agents Manages Context</p></div>
+    </div></div>
+    <p class="swipe-note">Swipe to see more &rarr;</p>
+  </div>
+</section>
+
+<section class="scene s-game" aria-label="Video game">
+  <div class="screen">
+    <span class="slate">Scene 05</span>
+    <svg class="dd " style="right:2.5%;top:7%;width:84px" viewBox="0 0 100 100" aria-hidden="true"><path d="M52 9C76 9 92 27 91 51C90 75 73 92 49 91C25 90 9 73 9 50C9 28 26 10 55 11"/><path d="M33 35c0-5 7-6 8-1s-6 7-8 1M60 62c1-7 10-7 10 0s-10 7-10 0M58 28c0-3 4-3 4 0"/><path class="ht" d="M20 62l14 14M17 52l26 26M18 42l36 36M26 38l12 12"/></svg><svg class="dd lg ghost" style="left:calc(52% + min(20%,200px) - 22px);bottom:12%;width:40px" viewBox="0 0 60 72" aria-hidden="true"><g><path d="M10 64V30C10 10 50 10 50 30V64L43 57L36 64L30 57L24 64L17 57Z"/><path d="M23 30c0 3 4 3 4 0s-4-3-4 0M34 30c0 3 4 3 4 0s-4-3-4 0"/><path d="M27 42c0 4 6 4 6 0s-6-4-6 0"/><path class="ht" d="M2 34c2-3 5-4 8-3M58 34c-2-3-5-4-8-3"/></g></svg><svg class="dd lg castle" style="left:52%;bottom:-2px;width:min(20%,200px)" viewBox="-6 -8 312 210" aria-hidden="true"><path d="M-4 195C80 191 200 198 306 193"/><path d="M41 195C40 160 41 120 40 90M80 195C81 160 79 124 80 90M35 91C52 89 68 92 85 90M36 90L61 38L84 91M61 38L61 26L73 30L61 34"/><path d="M221 195C220 160 221 122 220 90M260 195C261 158 259 120 260 90M215 91C232 89 248 92 265 90M216 90L240 40L264 91"/><path d="M80 110h14v10h14v-10h14v10h14v-10h14v10h14v-10h14v10h14v-10h14v10h14v-10"/><path d="M125 112C124 90 126 72 125 55M175 112C176 90 174 72 175 55M119 56C140 54 160 57 181 55M120 55L150 8L180 56M150 8L150 -4L163 1L150 5"/><path d="M135 195L135 166C135 147 165 147 165 166L165 195M150 152L150 195"/><path d="M55 125v-14c0-8 10-8 10 0v14zM235 125v-14c0-8 10-8 10 0v14zM145 95v-14c0-8 10-8 10 0v14zM100 160v-12c0-7 9-7 9 0v12zM191 160v-12c0-7 9-7 9 0v12z"/><path class="ht" d="M42 186l10-10M42 176l10-10M44 166l8-8M222 186l10-10M222 176l10-10M224 166l8-8"/></svg>
+    <div class="game">
+      <div class="game-copy">
+        <p class="cap">The video game</p>
+        <h2 class="h pixt"><span class="sr">Out of Context</span><svg viewBox="0 0 108 20" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M43 0h5v1h-5zM23 1h2v1h-2zM42 1h6v1h-6zM81 1h2v1h-2zM105 1h2v1h-2zM23 2h1v1h-1zM42 2h5v1h-5zM81 2h1v1h-1zM105 2h1v1h-1zM22 3h2v1h-2zM41 3h3v1h-3zM80 3h2v1h-2zM104 3h2v1h-2zM21 4h5v1h-5zM41 4h5v1h-5zM55 4h1v1h-1zM79 4h5v1h-5zM103 4h5v1h-5zM3 5h4v1h-4zM10 5h3v1h-3zM15 5h3v1h-3zM21 5h5v1h-5zM34 5h4v1h-4zM41 5h5v1h-5zM54 5h4v1h-4zM62 5h4v1h-4zM69 5h3v1h-3zM73 5h2v1h-2zM79 5h5v1h-5zM86 5h4v1h-4zM94 5h3v1h-3zM98 5h4v1h-4zM103 5h5v1h-5zM2 6h5v1h-5zM10 6h3v1h-3zM15 6h3v1h-3zM21 6h5v1h-5zM33 6h5v1h-5zM41 6h5v1h-5zM53 6h6v1h-6zM61 6h5v1h-5zM69 6h8v1h-8zM79 6h5v1h-5zM85 6h6v1h-6zM94 6h3v1h-3zM98 6h3v1h-3zM103 6h5v1h-5zM1 7h7v1h-7zM10 7h3v1h-3zM15 7h3v1h-3zM21 7h3v1h-3zM32 7h7v1h-7zM41 7h3v1h-3zM52 7h2v1h-2zM55 7h3v1h-3zM60 7h7v1h-7zM69 7h3v1h-3zM73 7h4v1h-4zM79 7h3v1h-3zM84 7h8v1h-8zM95 7h3v1h-3zM100 7h1v1h-1zM103 7h3v1h-3zM1 8h3v1h-3zM5 8h4v1h-4zM10 8h3v1h-3zM15 8h3v1h-3zM21 8h3v1h-3zM32 8h3v1h-3zM36 8h4v1h-4zM41 8h3v1h-3zM52 8h2v1h-2zM60 8h3v1h-3zM64 8h4v1h-4zM69 8h3v1h-3zM74 8h3v1h-3zM79 8h3v1h-3zM85 8h2v1h-2zM89 8h2v1h-2zM95 8h3v1h-3zM103 8h3v1h-3zM1 9h3v1h-3zM6 9h3v1h-3zM10 9h3v1h-3zM15 9h3v1h-3zM21 9h3v1h-3zM32 9h3v1h-3zM37 9h3v1h-3zM41 9h3v1h-3zM51 9h3v1h-3zM60 9h3v1h-3zM65 9h3v1h-3zM69 9h3v1h-3zM74 9h3v1h-3zM79 9h3v1h-3zM85 9h2v1h-2zM89 9h1v1h-1zM96 9h3v1h-3zM103 9h3v1h-3zM1 10h3v1h-3zM6 10h3v1h-3zM10 10h3v1h-3zM15 10h3v1h-3zM21 10h3v1h-3zM32 10h3v1h-3zM37 10h3v1h-3zM41 10h3v1h-3zM51 10h3v1h-3zM60 10h3v1h-3zM65 10h3v1h-3zM69 10h3v1h-3zM74 10h3v1h-3zM79 10h3v1h-3zM85 10h4v1h-4zM95 10h4v1h-4zM103 10h3v1h-3zM1 11h3v1h-3zM6 11h2v1h-2zM10 11h3v1h-3zM15 11h3v1h-3zM21 11h3v1h-3zM32 11h3v1h-3zM37 11h2v1h-2zM41 11h3v1h-3zM51 11h4v1h-4zM60 11h3v1h-3zM65 11h2v1h-2zM69 11h3v1h-3zM74 11h3v1h-3zM79 11h3v1h-3zM85 11h3v1h-3zM95 11h1v1h-1zM97 11h3v1h-3zM103 11h3v1h-3zM1 12h4v1h-4zM6 12h2v1h-2zM10 12h3v1h-3zM14 12h4v1h-4zM21 12h4v1h-4zM32 12h4v1h-4zM37 12h2v1h-2zM41 12h3v1h-3zM52 12h6v1h-6zM60 12h4v1h-4zM65 12h2v1h-2zM69 12h3v1h-3zM74 12h3v1h-3zM79 12h4v1h-4zM85 12h4v1h-4zM94 12h2v1h-2zM98 12h3v1h-3zM103 12h4v1h-4zM0 13h7v1h-7zM10 13h9v1h-9zM21 13h4v1h-4zM31 13h7v1h-7zM41 13h3v1h-3zM52 13h5v1h-5zM59 13h7v1h-7zM69 13h4v1h-4zM74 13h3v1h-3zM79 13h4v1h-4zM85 13h6v1h-6zM94 13h2v1h-2zM98 13h3v1h-3zM103 13h4v1h-4zM2 14h4v1h-4zM10 14h4v1h-4zM16 14h2v1h-2zM22 14h2v1h-2zM33 14h4v1h-4zM41 14h2v1h-2zM53 14h3v1h-3zM61 14h4v1h-4zM69 14h3v1h-3zM74 14h2v1h-2zM80 14h2v1h-2zM86 14h4v1h-4zM93 14h3v1h-3zM98 14h2v1h-2zM104 14h2v1h-2zM4 15h1v1h-1zM35 15h1v1h-1zM41 15h2v1h-2zM63 15h1v1h-1zM89 15h1v1h-1zM41 16h2v1h-2zM41 17h1v1h-1zM41 18h1v1h-1zM40 19h2v1h-2z"/></svg></h2>
+        <p class="blurb">I made a videogame that teaches you how to use LangChain&rsquo;s open source agent harness &ldquo;Deep Agents&rdquo;.</p>
+        <ul class="game-menu">
+          <li><a href="https://github.com/JessWeng18/out-of-context" target="_blank" rel="noopener">Play the game &#8599;</a></li>
+          <li><a href="https://x.com/jess_weng18/status/2125653978965016691" target="_blank" rel="noopener">Playthrough on X &#8599;</a></li>
+          <li><a href="https://academy.langchain.com" target="_blank" rel="noopener">LangChain Academy &#8599;</a></li>
+        </ul>
+      </div>
+      <div class="monitor"><svg class="dd lg note" viewBox="0 0 170 50" aria-hidden="true"><path d="M58 8C42 6 26 12 14 32"/><path d="M8 22l6 11 10-6"/><text x="112" y="30" text-anchor="middle">press play!</text></svg><button class="thumb" data-yt="PY5d-_fycso" data-img="photos/out-of-context.jpg?v=2" aria-label="Play: Deep Agents Tutorial: Learn It by Playing an Escape Room"></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene s-blogs" aria-label="Blogs">
+  <div class="screen">
+    <span class="slate">Scene 06</span><svg class="dd lg" style="left:6%;bottom:10%;width:170px" viewBox="0 0 170 34" aria-hidden="true"><path d="M10 9C50 8 90 9 124 9L150 17L124 25C90 25 50 26 10 25Z"/><path d="M124 9v16M10 9v16M18 9v16"/><path class="ht" d="M140 14l10 3-10 3"/></svg>
+    <p class="cap">The scripts <span class="m-br">(aka blogs)</span></p>
+    <div class="pages">
+      <a class="script" href="https://www.langchain.com/blog/context-engineering-starts-with-retrieval" target="_blank" rel="noopener"><span class="slug">Oct 23, 2026</span><span class="tt">Context Engineering Starts with Retrieval</span><span class="stamp">Final draft</span><span class="go">Read &rarr;</span></a>
+      <a class="script" href="https://www.langchain.com/blog/context-engineering-deep-agents-remember" target="_blank" rel="noopener"><span class="slug">Oct 14, 2026</span><span class="tt">Context Engineering: How Deep Agents Remember</span><span class="stamp">Final draft</span><span class="go">Read &rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+
+<section class="scene s-bloop" id="bloopers" aria-label="Blooper reel">
+  <div class="screen">
+    <span class="slate">Scene 07</span>
+    <p class="cap">The blooper reel<span class="m-hide"> &middot;</span> <span class="m-br">AI allegations</span></p>
+    <div class="reel" id="reel">
+      <button class="bars" id="bars" aria-label="Play the blooper reel"><span class="cb"></span><span class="snow"></span><span class="play-lbl">&#9654; Play</span></button>
+      <button class="take on" aria-label="Next take"><img src="photos/meme-ai-avatar.jpg" alt="YouTube comment: If she wasn't standing next to the man I would have thought she's an AI avatar lol"></button>
+      <button class="take" aria-label="Next take"><img src="photos/meme-looks-so-real.jpg" alt="YouTube comment: She looks so real"></button>
+      <button class="take" aria-label="Next take"><img src="photos/meme-drinks-water.jpg" alt="Chat: omg Jess is drinking water. finally. i did not expect AI avatar drinks water"></button>
+      <button class="take" aria-label="Next take"><span class="note">The Eminem reference<br>came from an earlier workshop</span><img src="photos/meme-langchain-freestyle.jpg" alt="Chat: Drink some water, you're talking 27 min non-stop. Not even eminem can rival your expertise in langchain freestyle rap."></button>
+      <button class="take" aria-label="Next take"><span class="note">You know what...these allegations are okay</span><img src="photos/meme-too-perfect.jpg" alt="Chat: AI? Reply: Real person! Another comment: she's too perfect and too clever to be human"></button>
+    </div>
+    <div class="reel-nav"><button id="take-prev" aria-label="Previous take">&#9664;</button><span id="take-n">Take 1 of 5</span><button id="take-next" aria-label="Next take">&#9654;</button></div>
+  </div>
+</section>
+
+<section class="scene s-bts" aria-label="Behind the scenes">
+  <div class="screen">
+    <span class="slate">Scene 08</span><svg class="dd lg" style="left:6%;top:14%;width:18px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v18M1 10h18M4 4l12 12M16 4L4 16" class="ht"/></svg><svg class="dd lg" style="left:10%;bottom:16%;width:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v18M1 10h18M4 4l12 12M16 4L4 16" class="ht"/></svg>
+    <p class="cap cap-bts">Conference behind the scenes</p>
+    <div class="sheet">
+      <figure class="frame"><img src="photos/interrupt-nyc-venue.jpg" alt="The Interrupt NYC venue, Halo Twenty Eight" loading="lazy"><figcaption><span>14A</span><span>Halo Twenty Eight</span></figcaption></figure>
+      <figure class="frame"><img src="photos/interrupt-nyc-workshop.jpg" alt="Walking through the Deep Agents harness" loading="lazy"><figcaption><span>15A</span><span></span></figcaption></figure>
+      <figure class="frame"><img src="photos/interrupt-nyc-stage.jpg" alt="On stage cracking jokes" loading="lazy"><figcaption><span>16A</span><span></span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="endcard" id="menu" aria-label="Find me">
+  <div class="vf">
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <span class="osd rec-osd"><i></i> REC</span><span class="osd bat">JW-CAM &#9646;&#9646;&#9646;</span>
+    <span class="osd tc" id="tc">00:00:00:00</span>
+    <div class="menu-inner">
+      <p class="cap" style="color:#C9D2DA">That&rsquo;s a wrap</p>
+      <h1><span class="j">J</span>ess <span class="w">Weng</span></h1>
+      <p class="quote">Thanks for watching :)</p>
+      <ul class="menu-list">
+        <li><a href="https://www.linkedin.com/in/jessweng" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://x.com/jess_weng18" target="_blank" rel="noopener">X &middot; @jess_weng18</a></li>
+        <li><button id="post-btn">Post-credits scene</button></li>
+        <li><button id="replay">Replay</button></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="potion-pill-wrap"><button class="potion-pill" id="other-potion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4M10.5 3v5.2C6.5 9.4 4.5 12.4 4.5 15.5a7.5 7.5 0 0 0 15 0c0-3.1-2-6.1-6-7.3V3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.2 14h11.6a6 6 0 0 1-11.6 0Z" fill="#C98E9B"/><circle cx="10.5" cy="16.2" r=".9" fill="#F6E3E7"/><circle cx="13.6" cy="17.4" r=".7" fill="#F6E3E7"/></svg><span>Drink a different potion</span></button></div>
+
+<section class="scene s-post" id="post" hidden aria-label="Internships">
+  <div class="screen">
+    <span class="slate">Post-credits</span>
+    <p class="cap">Where it all started &middot; Internships</p>
+    <div class="roles">
+      <div><small>Fashion &amp; art</small><b>Virgil Abloh Foundation</b><i>Partnerships &amp; Strategy</i><em class="via">via Align Communications &amp; Creative</em></div>
+      <div><small>Consumer goods</small><b>The Vita Coco Company</b><i>Consumer Insights</i></div>
+      <div><small>Biotech &amp; healthcare</small><b>Regeneron Pharmaceuticals</b><i>Data Analytics</i></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+(()=>{
+const room=document.getElementById("room");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let started=false;
+// click the room: the camcorder starts recording, its screen flips open... then the lights go out and the film begins
+// sound effects, all made on the fly (no audio files): the light switch, tearing a ticket, the clapperboard
+const sfx=(()=>{
+  let ac;
+  const ctx=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume()}catch(e){}return ac};
+  // a burst of shaped noise through a filter: shape(i/n) gives the loudness over time
+  const burst=(t,len,shape,type,freq,q,vol)=>{
+    const a=ctx();if(!a)return;const n=Math.floor(a.sampleRate*len),buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*shape(i/n,i);
+    const src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();
+    src.buffer=buf;f.type=type;f.frequency.value=freq;f.Q.value=q;g.gain.value=vol;
+    src.connect(f).connect(g).connect(a.destination);src.start(a.currentTime+t)};
+  return{
+    click(){burst(0,.025,x=>Math.pow(1-x,4),"bandpass",2400,3,.9);burst(.07,.035,x=>Math.pow(1-x,4),"bandpass",1500,3,.6)},
+    tear(){   // a ticket stub: a few clicks along the perforation over a quiet fibrous rip
+      const a=ctx();if(!a)return;let t=0;
+      for(let k=0;k<4;k++){t+=.05+Math.random()*.04;burst(t,.012,x=>Math.pow(1-x,3),"bandpass",2600+Math.random()*1400,2.5,.25+Math.random()*.35)}
+      let amp=0;const f=a.createBiquadFilter(),g=a.createGain(),n=Math.floor(a.sampleRate*(t+.15)),buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);
+      for(let i=0;i<n;i++){if(i%160===0)amp=Math.random()<.6?.3+Math.random()*.7:.1;const x=i/n;d[i]=(Math.random()*2-1)*amp*Math.min(1,x*5)*Math.pow(1-x,.7)}
+      const src=a.createBufferSource();src.buffer=buf;f.type="bandpass";f.Q.value=1.2;f.frequency.setValueAtTime(1200,a.currentTime);f.frequency.linearRampToValueAtTime(3400,a.currentTime+t+.15);g.gain.value=.06;
+      src.connect(f).connect(g).connect(a.destination);src.start()},
+    bubbles(){  // soft little bloops, like a potion bubbling
+      const a=ctx();if(!a)return;let t=a.currentTime;
+      for(let k=0;k<7;k++){t+=.06+Math.random()*.09;const o=a.createOscillator(),g=a.createGain(),f=360+Math.random()*420;
+        o.type="sine";o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.9,t+.07);
+        g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12+Math.random()*.08,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.09);
+        o.connect(g).connect(a.destination);o.start(t);o.stop(t+.1)}},
+    pour(){const a=ctx();if(!a)return;let amp=0;const n=Math.floor(a.sampleRate*1.5),buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);
+      for(let i=0;i<n;i++){if(i%400===0)amp=.5+Math.random()*.5;const x=i/n;d[i]=(Math.random()*2-1)*amp*Math.min(1,x*8)*Math.pow(1-x,.6)}
+      const src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();src.buffer=buf;f.type="lowpass";f.frequency.value=900;g.gain.value=.16;src.connect(f).connect(g).connect(a.destination);src.start();this.bubbles()},
+    magic(){  // the personal vial: a little "bloop" and a run of rising sparkly twinkles
+      const a=ctx();if(!a)return;const t=a.currentTime;
+      const o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(660,t+.18);
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.25);
+      [1046,1318,1568,2093,2637,3136].forEach((fr,k)=>{const q=a.createOscillator(),h=a.createGain(),tt=t+.12+k*.065;q.type="triangle";q.frequency.value=fr*(1+Math.random()*.01);
+        h.gain.setValueAtTime(.0001,tt);h.gain.exponentialRampToValueAtTime(.09,tt+.01);h.gain.exponentialRampToValueAtTime(.0001,tt+.45);q.connect(h).connect(a.destination);q.start(tt);q.stop(tt+.5)})},
+    chime(){const a=ctx();if(!a)return;[660,830,990,1320].forEach((fr,k)=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+k*.12;o.type="sine";o.frequency.value=fr;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.9);o.connect(g).connect(a.destination);o.start(t);o.stop(t+1)})},
+    thud(){burst(0,.12,x=>Math.pow(1-x,3),"lowpass",380,.7,1.1);burst(0,.05,x=>Math.pow(1-x,5),"bandpass",1200,1,.25)},
+    clack(){  // wood on wood: a hard knock with a short hollow ring
+      const a=ctx();if(!a)return;
+      burst(0,.05,x=>Math.pow(1-x,6),"lowpass",2600,.8,1.3);
+      burst(.016,.03,x=>Math.pow(1-x,6),"bandpass",1800,2,.5);
+      const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type="triangle";o.frequency.setValueAtTime(820,t);o.frequency.exponentialRampToValueAtTime(520,t+.08);
+      g.gain.setValueAtTime(.45,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.1)}
+  }})();
+const clickSound=()=>sfx.click();
+function roll(){
+  if(started)return;started=true;
+  setTimeout(clickSound,reduce?0:300);
+  room.classList.add("rolling","pulled");
+  setTimeout(()=>room.classList.add("closing"),reduce?0:360);
+  setTimeout(()=>room.classList.add("dark"),reduce?0:900);
+  setTimeout(()=>{showChoose();room.classList.add("gone");setTimeout(()=>room.hidden=true,1000)},reduce?0:1700);
+}
+// the potion shelf: professional opens the film, personal opens its own page
+const choose=document.getElementById("choose"),personal=document.getElementById("personal");
+function showChoose(){choose.classList.remove("per-pick");choose.hidden=false;choose.classList.remove("leave");choose.querySelectorAll(".potion").forEach(p=>p.classList.remove("picked"));void choose.offsetWidth;setTimeout(()=>choose.classList.add("show"),20)}
+function startFilm(){document.body.classList.remove("intro");scrollTo(0,0);dispatchEvent(new Event("filmstart"))}
+choose.addEventListener("click",e=>{const b=e.target.closest(".potion");if(!b||choose.classList.contains("leave"))return;
+  if(b.dataset.pick==="per"){sfx.magic();openPersonal(b);return}
+  b.classList.add("picked");sfx.bubbles();
+  setTimeout(()=>{choose.classList.add("leave");setTimeout(()=>{choose.hidden=true;choose.classList.remove("show","leave");
+    startFilm()},reduce?0:560)},reduce?0:380)});
+// hovering a bottle (mouse only) makes it bubble faster; playback rate changes smoothly, without restarting the bubbles
+if(matchMedia("(hover:hover)").matches)choose.querySelectorAll(".potion").forEach(b=>{
+  const rate=r=>b.querySelectorAll(".bub,.surface").forEach(el=>el.getAnimations().forEach(an=>an.playbackRate=r));
+  b.addEventListener("mouseenter",()=>rate(2.2));b.addEventListener("mouseleave",()=>rate(1))});
+// the personal scene: the pink potion pours into a cauldron, then you drag the ingredients in
+const pb=personal.querySelector(".p-bottle"),pc=personal.querySelector(".p-cauldron"),stream=personal.querySelector(".p-stream"),ings=[...personal.querySelectorAll(".ingr")];
+let pTimers=[];const later=(f,ms)=>pTimers.push(setTimeout(f,reduce?0:ms));
+// the story pages keep their pacing even with reduced motion (steps still appear one at a time, just without animating)
+const pace=(f,ms)=>pTimers.push(setTimeout(f,ms));
+// story steps run as a chain: each waits its gap after the previous one actually ran, then for the page to be visible and a frame to be drawn,
+// so a slow phone or a trip to another app pauses the story instead of letting queued steps fire back to back
+let storyGen=0;
+function whenShown(f){const go=()=>requestAnimationFrame(()=>requestAnimationFrame(f));
+  if(!document.hidden)return go();const v=()=>{if(document.hidden)return;removeEventListener("visibilitychange",v);go()};addEventListener("visibilitychange",v)}
+function chain(list){const g=storyGen;let i=0;const next=()=>{if(g!==storyGen||i>=list.length)return;const [gap,f]=list[i++];
+  pace(()=>whenShown(()=>{if(g!==storyGen)return;f();next()}),gap)};next()}
+function resetPersonal(){storyGen++;pTimers.forEach(clearTimeout);pTimers=[];nextFn=null;nextBtn.classList.remove("on");if(nextBtn.parentElement!==personal)personal.append(nextBtn);steps.forEach(st=>st.classList.remove("on","say"));story.scrollTop=0;story2.scrollTop=0;clearTimeout(factT);fact.classList.remove("on");personal.className="";pb.className="p-bottle";pb.removeAttribute("style");stream.setAttribute("class","p-stream");pc.className="p-cauldron";
+  ings.forEach(it=>{it.className="ingr";it.style.translate="";delete it.dataset.in})}
+function openPersonal(btn){
+  resetPersonal();const r=btn.getBoundingClientRect(),tilt=getComputedStyle(btn.querySelector("svg")).transform;
+  // the moving copy takes over exactly where (and how tilted) the shelf bottle is, then glides straight off while the rest fades
+  Object.assign(pb.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",transition:"none",transform:tilt==="none"?"":tilt});
+  personal.classList.add("clear");personal.hidden=false;btn.style.visibility="hidden";
+  choose.classList.add("per-pick");
+  void pb.offsetWidth;pb.style.transition="";
+  later(()=>personal.classList.add("stage"),200);
+  later(()=>{choose.hidden=true;personal.classList.remove("clear");btn.style.visibility=""},560);
+  pace(()=>{pb.style.transform="";
+    {   // float over to the cauldron's left, pouring position
+      const c=pc.getBoundingClientRect(),W=Math.min(r.width*.72,c.width*.55),H=W*1.5,rimY=c.top+c.height*64/240;
+      const mx=c.left+c.width*.5-c.width*.06,my=rimY-Math.max(40,c.height*.22);
+      const ox=mx-.312*H,oy=my-.166*H;
+      Object.assign(pb.style,{left:ox-W/2+"px",top:oy-.6*H+"px",width:W+"px"});
+      pace(()=>pb.classList.add("uncork"),950);
+      pace(()=>pb.classList.add("tilt"),1350);
+      pace(()=>{const sx=mx,sy=my,ex=c.left+c.width*.5,ey=rimY+4;
+        stream.setAttribute("viewBox",`0 0 ${innerWidth} ${innerHeight}`);
+        stream.querySelector("path").setAttribute("d",`M${sx} ${sy}Q${sx+6} ${(sy+ey)/2} ${ex} ${ey}`);
+        stream.classList.add("on");pb.classList.add("drain");pc.classList.add("filled");sfx.pour&&sfx.pour()},2050);
+      pace(()=>{stream.classList.remove("on");stream.classList.add("off");pb.classList.remove("tilt");pb.classList.add("gone")},3700);
+      pace(()=>personal.classList.add("play"),4300);
+    }
+  },30);
+}
+personal.querySelector(".back-potions").addEventListener("click",()=>{resetPersonal();personal.hidden=true;showChoose()});
+const story=personal.querySelector(".p-story"),story2=personal.querySelector(".p-story2"),steps=[...personal.querySelectorAll(".st")];
+// scroll only the story's own column to bring a step into view (scrollIntoView would also nudge the whole scene in Safari)
+// slow, eased glide (about 2s) instead of the browser's quick smooth-scroll; a touch or wheel cancels it
+let glideRaf=0;["touchstart","wheel"].forEach(ev=>addEventListener(ev,()=>{cancelAnimationFrame(glideRaf);glideRaf=0},{passive:true}));
+function centreIn(box,el){if(box.scrollHeight<=box.clientHeight+4)return;const b=box.getBoundingClientRect(),r=el.getBoundingClientRect();
+  const from=box.scrollTop,to=Math.max(0,Math.min(box.scrollHeight-box.clientHeight,from+r.top-b.top-(b.height-r.height)/2)),d=to-from;personal.scrollTop=0;
+  if(reduce||Math.abs(d)<2){box.scrollTop=to;return}
+  const T=Math.min(2600,1400+Math.abs(d)*1.2),t0=performance.now();cancelAnimationFrame(glideRaf);
+  const step=t=>{const k=Math.min(1,(t-t0)/T),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;box.scrollTop=from+d*e;glideRaf=k<1?requestAnimationFrame(step):0};glideRaf=requestAnimationFrame(step)}
+personal.addEventListener("scroll",()=>{if(personal.scrollTop)personal.scrollTop=0});
+const nextBtn=personal.querySelector(".p-next");let nextFn=null;
+function showNext(fn){nextFn=fn;
+  // phones, random facts page: the arrow lives at the end of the list, so it only appears after scrolling past the ski photo
+  if(matchMedia("(max-width:759px)").matches&&personal.classList.contains("panned2")&&!personal.classList.contains("panned3"))story2.querySelector(".story-wrap").append(nextBtn);
+  else if(nextBtn.parentElement!==personal)personal.append(nextBtn);
+  nextBtn.classList.add("on")}
+nextBtn.addEventListener("click",()=>{if(!nextFn)return;const f=nextFn;nextFn=null;nextBtn.classList.remove("on");if(nextBtn.parentElement!==personal)personal.append(nextBtn);f()});
+function tellStory(){personal.classList.add("panned");
+  // Taiwan, arrow, Thailand; then the two map captions in turn; then Brown and Columbia (their captions come with them)
+  const [tw,a1,th,a2,br,a3,co]=steps,seq=[[tw,"on"],[a1,"on"],[th,"on"],[null,""],[tw,"say"],[th,"say"],[a2,"on"],[br,"on say"],[a3,"on"],[co,"on say"]];   // [null] = a beat after Thailand finishes drawing
+  const mob=matchMedia("(max-width:759px)").matches;   // phones: no step-by-step scrolling; one pan down to the second pair
+  chain([...seq.map(([st,c],k)=>[k?1150:1900,()=>{if(!st)return;st.classList.add(...c.split(" "));if(!mob)centreIn(story,st);else if(st===a2)setTimeout(()=>centreIn(story,co),250)}]),
+    [2350,()=>showNext(page2)]])}   // then pan again to the fun facts
+function page2(){personal.classList.add("panned2");const st2=[...story2.querySelectorAll(".st")];
+  chain([...st2.map((st,k)=>[k?1150:1900,()=>st.classList.add("on","say")]),   // no auto-scroll here: scroll freely
+    [2350,()=>showNext(()=>personal.classList.add("panned3"))]])}
+const fact=personal.querySelector(".fact");let factT;
+function showFact(t){clearTimeout(factT);fact.classList.remove("on");void fact.offsetWidth;fact.querySelector("p").textContent=t;
+  setTimeout(()=>fact.classList.add("on"),40);factT=setTimeout(()=>fact.classList.remove("on"),5000)}
+// dragging (mouse or finger); dropping over the cauldron's mouth sinks the item
+ings.forEach(it=>it.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&!it.dataset.in&&personal.classList.contains("play")){e.preventDefault();it.dispatchEvent(new PointerEvent("pointerdown",{clientX:0,clientY:0,pointerId:1}));it.dispatchEvent(new PointerEvent("pointerup",{clientX:0,clientY:0,pointerId:1}))}}));
+ings.forEach(it=>{let sx,sy,dragging=false;
+  it.addEventListener("pointerdown",e=>{if(it.dataset.in||!personal.classList.contains("play"))return;dragging=true;try{it.setPointerCapture(e.pointerId)}catch(_){}sx=e.clientX;sy=e.clientY;it.classList.remove("back");it.classList.add("drag")});
+  it.addEventListener("pointermove",e=>{if(!dragging)return;it.style.translate=`calc(-50% + ${e.clientX-sx}px) ${e.clientY-sy}px`});
+  const drop=e=>{if(!dragging)return;dragging=false;it.classList.remove("drag");
+    const c=pc.getBoundingClientRect(),rimY=c.top+c.height*64/240,x=e.clientX,y=e.clientY,tap=Math.hypot(x-sx,y-sy)<8;
+    if(tap||(x>c.left+c.width*.08&&x<c.right-c.width*.08&&y>rimY-c.height*.45&&y<rimY+c.height*.32)){
+      const ir=it.getBoundingClientRect(),tx=c.left+c.width/2-(ir.left+ir.width/2),ty=rimY-(ir.top+ir.height/2);
+      const [cx,cy]=getComputedStyle(it).translate.split(" ");
+      it.style.translate=`calc(${cx} + ${tx}px) calc(${cy||"0px"} + ${ty}px)`;it.classList.add("sunk");it.dataset.in=1;
+      setTimeout(()=>{pc.classList.remove("splash");void pc.offsetWidth;pc.classList.add("splash");sfx.bubbles();showFact(it.dataset.fact)},300);
+      if(ings.every(i=>i.dataset.in))pace(()=>{fact.classList.remove("on");pc.classList.add("brewed");personal.classList.add("done");sfx.chime&&sfx.chime();pace(()=>showNext(tellStory),3000)},2600);
+    }else{it.classList.add("back");it.style.translate=""}};
+  it.addEventListener("pointerup",drop);it.addEventListener("pointercancel",drop)});
+if(reduce)document.getElementById("boil")?.remove();   // hand-drawn "line boil" on the camcorder, off for reduced motion
+room.addEventListener("click",roll);
+addEventListener("keydown",e=>{if(!started&&["Enter"," "].includes(e.key)){e.preventDefault();roll()}});
+document.getElementById("post-btn").addEventListener("click",()=>{const p=document.getElementById("post");p.hidden=false;io.observe(p);p.scrollIntoView({behavior:reduce?"auto":"smooth"})});
+document.getElementById("replay").addEventListener("click",()=>{room.hidden=false;started=false;room.classList.remove("rolling","pulled","closing","dark","gone");choose.hidden=true;choose.classList.remove("show","leave");personal.hidden=true;resetPersonal();document.body.classList.add("intro");scrollTo(0,0)});
+const goHome=()=>{document.body.classList.add("intro");scrollTo(0,0);showChoose()};
+document.getElementById("other-potion").addEventListener("click",goHome);document.getElementById("home-btn").addEventListener("click",goHome);
+
+// the viewfinder timecode keeps running
+const tc=document.getElementById("tc"),t0=performance.now();
+setInterval(()=>{const f=Math.floor((performance.now()-t0)/1000*24),p=n=>String(n).padStart(2,"0");tc.textContent=`${p(Math.floor(f/86400))}:${p(Math.floor(f/1440)%60)}:${p(Math.floor(f/24)%60)}:${p(f%24)}`},1000/24);
+
+// "hi!": pops up above her head at random intervals while the title card is on screen
+const hiEl=document.querySelector(".s-title .hi"),titleScene=document.querySelector(".s-title");
+let titleVisible=false;
+new IntersectionObserver(([e])=>titleVisible=e.isIntersecting,{threshold:.4}).observe(titleScene);
+function sayHi(){
+  if(titleVisible&&!document.body.classList.contains("intro")&&!document.hidden){
+    hiEl.classList.remove("say","bye");void hiEl.getBBox();hiEl.classList.add("say");
+    setTimeout(()=>hiEl.classList.add("bye"),2400);
+    setTimeout(()=>hiEl.classList.remove("say","bye"),2900);
+  }
+  setTimeout(sayHi,4200+Math.random()*3300);
+}
+let hiStarted=false;
+const startHi=()=>{if(hiStarted)return;hiStarted=true;titleVisible=true;setTimeout(sayHi,450)};
+addEventListener("filmstart",startHi);
+// clapperboard: hover (or tap on phones) snaps it shut
+const clap=document.querySelector(".clap");
+// the clack sends a few soft rings out across the background, from where the stick lands
+const ripple=()=>{if(reduce)return;const scr=clap.closest(".screen"),r=scr.getBoundingClientRect(),c=clap.getBoundingClientRect();
+  for(let i=0;i<3;i++){const d=document.createElement("span");d.className="ripple";d.style.left=c.left+c.width/2-r.left+"px";d.style.top=c.top-r.top+"px";d.style.animationDelay=i*.16+"s";scr.prepend(d);setTimeout(()=>d.remove(),2200)}};
+if(clap){const snap=()=>{if(clap.classList.contains("snap"))return;clap.classList.add("snap");setTimeout(()=>{sfx.clack();ripple();const cr=document.querySelector(".critters");if(cr){cr.classList.remove("jump");void cr.offsetWidth;cr.classList.add("jump");setTimeout(()=>cr.classList.remove("jump"),800)}},reduce?0:470);
+};
+  clap.addEventListener("animationend",e=>{if(e.animationName==="clap-snap")clap.classList.remove("snap")});
+  // hover only counts once the whole scene is on screen and the page has stopped scrolling,
+  // so scrolling past with the cursor in the middle doesn't set it off
+  const scene=clap.closest(".scene");let armed=true,lastScroll=0;
+  addEventListener("scroll",()=>lastScroll=performance.now(),{passive:true});
+  const inFrame=()=>{const r=scene.getBoundingClientRect();return r.top>=-2&&r.bottom<=innerHeight+2};
+  const tryHover=()=>{if(armed&&inFrame()&&performance.now()-lastScroll>250){armed=false;snap()}};
+  clap.addEventListener("mouseenter",tryHover);clap.addEventListener("mousemove",tryHover);
+  clap.addEventListener("mouseleave",()=>{armed=true;clap.classList.remove("snap")});clap.addEventListener("click",snap)}
+// anything off-screen pauses, so scrolling isn't competing with animations you can't see
+const awayIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("away",!e.isIntersecting)),{rootMargin:"120px 0px"});
+document.querySelectorAll(".scene").forEach(x=>awayIO.observe(x));
+// scenes fade in as they reach the screen
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".scene:not([hidden])").forEach(s=>io.observe(s));
+
+// tickets: tear off the stub, then open the event page
+// talks come four to a page; the corner flips through them
+{const box=document.querySelector(".tickets"),all=[...box.querySelectorAll(".ticket")],per=4,pages=Math.ceil(all.length/per),btn=document.getElementById("flip"),lbl=btn.querySelector(".lbl");let pg=0;
+const show=()=>{all.forEach((t,i)=>t.hidden=Math.floor(i/per)!==pg);const last=pg===pages-1;lbl.innerHTML=last?"back to start &#8634;":"more talks &rarr;";btn.setAttribute("aria-label",last?"Back to the first talks":"Show more talks")};
+const hold=()=>{box.style.minHeight="";const h=box.offsetHeight;box.style.minHeight=h+"px"};
+if(pages>1){btn.hidden=false;show();hold();addEventListener("resize",()=>{if(pg===0)hold()});btn.addEventListener("click",()=>{pg=(pg+1)%pages;if(reduce){show();return}box.classList.remove("turn");void box.offsetWidth;box.classList.add("turn");setTimeout(show,340)})}}
+document.querySelectorAll(".ticket").forEach(t=>t.addEventListener("click",e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+  const link=t.href?t:e.target.closest("a");if(!link)return;   // the series ticket only tears when one of its parts is picked
+  e.preventDefault();if(t.classList.contains("torn"))return;
+  const href=link.href,r=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  t.classList.add("tug");
+  setTimeout(()=>{t.classList.remove("tug");t.classList.add("torn");sfx.tear()},r?0:180);
+  setTimeout(()=>{window.open(href,"_blank","noopener");setTimeout(()=>t.classList.remove("torn"),1200)},r?0:780);
+}));
+// shorts: duplicate the set so the belt loops seamlessly; stop the belt once something plays
+const strip=document.querySelector(".strip");
+if(strip){const clips=[...strip.children];clips.forEach(c=>{const d=c.cloneNode(true);d.setAttribute("aria-hidden","true");d.querySelector("button").tabIndex=-1;strip.append(d)})}
+// blooper reel
+const takes=[...document.querySelectorAll(".take")];let tk=0;
+const showTake=i=>{tk=(i+takes.length)%takes.length;takes.forEach((t,k)=>t.classList.toggle("on",k===tk));document.getElementById("take-n").textContent=`Take ${tk+1} of ${takes.length}`};
+const bars=document.getElementById("bars"),reel=document.getElementById("reel");
+bars.addEventListener("click",()=>{bars.classList.add("off");reel.classList.add("playing");showTake(0)});
+takes.forEach(t=>t.addEventListener("click",()=>showTake(tk+1)));
+document.getElementById("take-next").addEventListener("click",()=>showTake(tk+1));
+document.getElementById("take-prev").addEventListener("click",()=>showTake(tk-1));
+// shorts: show the thumbnail until clicked, then swap in the player
+document.querySelectorAll(".thumb").forEach(b=>{
+  const id=b.dataset.yt;b.style.backgroundImage=`url(${b.dataset.img||`https://i.ytimg.com/vi/${id}/hqdefault.jpg`})`;
+  b.addEventListener("click",()=>{b.closest(".belt")?.classList.add("stopped");const f=document.createElement("iframe");f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;f.title=b.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;b.replaceWith(f)});
+});
+// sketch outlines: two loose pen strokes around each card, redrawn if it resizes
+(()=>{const NS="http://www.w3.org/2000/svg",r=j=>(Math.random()-.5)*2*j;
+const rough=(w,h,j)=>{const P=[[4,4],[w-4,4],[w-4,h-4],[4,h-4]];let d="";for(let i=0;i<4;i++){const[a,b]=P[i],[c,e]=P[(i+1)%4],ox=(c-a)*.015,oy=(e-b)*.015;d+=`M${a-ox+r(j)} ${b-oy+r(j)}Q${(a+c)/2+r(j*1.6)} ${(b+e)/2+r(j*1.6)} ${c+ox+r(j)} ${e+oy+r(j)}`}return d};
+document.querySelectorAll(".clip>.thumb,.script,.reel,.s-game .monitor,.roles>div").forEach(el=>{
+  const host=el.matches(".thumb")?el.parentElement:el.matches(".monitor")?el:el.parentElement;
+  if(getComputedStyle(host).position==="static")host.style.position="relative";
+  const svg=document.createElementNS(NS,"svg");svg.setAttribute("class","sk-frame");svg.setAttribute("aria-hidden","true");host.append(svg);
+  const draw=()=>{const w=el.offsetWidth+12,h=el.offsetHeight+12;svg.style.display=w<20?"none":"";if(w<20)return;const own=host===el;
+    svg.style.left=(own?0:el.offsetLeft)-6+"px";svg.style.top=(own?0:el.offsetTop)-6+"px";svg.setAttribute("width",w);svg.setAttribute("height",h);svg.setAttribute("viewBox",`0 0 ${w} ${h}`);
+    svg.innerHTML=`<path d="${rough(w,h,2.2)}"/><path d="${rough(w,h,2.6)}" opacity=".7"/>`};
+  draw();new ResizeObserver(draw).observe(el)});
+})();
+// outline boil: exactly one hand-drawn frame showing at a time (no flicker between them)
+{const cut=document.querySelector(".s-title .cut");if(cut&&!reduce){let f=0;cut.dataset.f=0;setInterval(()=>{if(!cut.closest(".scene").classList.contains("away")&&!document.hidden){f=(f+1)%3;cut.dataset.f=f}},280)}}
+// title card: each click stacks another (bigger) pile of books, three at most
+{const t=document.querySelector(".s-title"),st=[...t.querySelectorAll(".stack")];let n=0;
+ t.querySelector(".screen").addEventListener("click",()=>{if(n>=st.length)return;st[n++].classList.add("in");sfx.thud&&setTimeout(()=>sfx.thud(),reduce?0:330);if(n>=st.length)t.classList.add("full")})}
+window.movieGo=()=>{room.classList.add("gone");document.body.classList.remove("intro");dispatchEvent(new Event("filmstart"))};   // handy for testing
+})();
+</script>
+</body>
+</html>
