@@ -1,3 +1,3 @@
 # Jess Weng
 
-See the content I make to help people learn!
+For my close friends!
